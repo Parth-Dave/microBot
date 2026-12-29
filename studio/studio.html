@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Microbot Studio &middot; How Your Game AI Learns &amp; Plays</title>
+<style>
+  :root {
+    --bg: #0b1014; --card: #121a21; --card2: #18232d; --line: #243544;
+    --ink: #eef2f5; --soft: #c7d4df; --dim: #889caf;
+    --mint: #5de0a6; --blue: #6fb2ff; --gold: #f4c66a; --purple: #b78cff; --red: #f06e6e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 13.5px/1.5 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--ink); }
+  header { position: sticky; top: 0; z-index: 20; background: rgba(11,16,20,.95); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); padding: 12px 20px 0; }
+  .hrow { max-width: 1280px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  h1 { margin: 0; font-size: 17px; letter-spacing: -.01em; display: flex; align-items: center; gap: 8px; }
+  h2 { margin: 0 0 4px; font-size: 15.5px; }
+  h3 { margin: 0 0 6px; font-size: 11.5px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+  .sub { color: var(--dim); font-size: 12px; }
+  .controls { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+  select, button, input[type=text] { background: var(--card2); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 10px; font-size: 12.5px; }
+  button { cursor: pointer; font-weight: 600; }
+  button:hover { border-color: var(--mint); color: var(--mint); }
+  button:disabled { opacity: .45; cursor: not-allowed; }
+  button.primary { background: rgba(93,224,166,.13); border-color: rgba(93,224,166,.5); color: var(--mint); }
+  .pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--card); border-radius: 999px; padding: 4px 11px; font-size: 11.5px; color: var(--soft); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--mint); }
+  .dot.warn { background: var(--gold); }
+  .tabs { max-width: 1280px; margin: 10px auto 0; display: flex; gap: 4px; overflow-x: auto; }
+  .tabs button { background: transparent; color: var(--dim); border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 8px 14px; font-size: 13px; white-space: nowrap; }
+  .tabs button.active { color: var(--mint); border-bottom-color: var(--mint); }
+  main { max-width: 1280px; margin: 0 auto; padding: 16px 20px 44px; display: grid; gap: 16px; }
+  .pane { display: none; gap: 16px; }
+  .pane.active { display: grid; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 13px; padding: 16px; }
+  .mini { background: var(--card2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 13px; }
+  .grid4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; }
+  .kpi .k { color: var(--dim); font-size: 10.5px; text-transform: uppercase; letter-spacing: .06em; }
+  .kpi .v { font-size: 20px; font-weight: 700; margin: 2px 0; font-variant-numeric: tabular-nums; }
+  .kpi .s { color: var(--soft); font-size: 11.5px; }
+  .cap { color: var(--dim); font-size: 12.5px; margin-bottom: 10px; line-height: 1.45; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; margin: 6px 0 10px; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card2); font-size: 11.5px; cursor: pointer; user-select: none; }
+  .chip.on { border-color: var(--mint); color: var(--ink); }
+  .chip i { width: 9px; height: 9px; border-radius: 2px; display: inline-block; }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th { text-align: left; color: var(--dim); font-size: 11px; padding: 7px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+  td { padding: 6px 8px; border-bottom: 1px solid rgba(255,255,255,.04); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .scroll { overflow-x: auto; max-height: 380px; overflow-y: auto; }
+  .mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; }
+  .tag { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10.5px; color: var(--dim); background: rgba(255,255,255,.05); padding: 1px 5px; border-radius: 4px; }
+  .pos { color: var(--mint); } .warn { color: var(--gold); } .neg { color: var(--red); } .blue { color: var(--blue); }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 10.5px; font-weight: 600; background: var(--card2); border: 1px solid var(--line); white-space: nowrap; }
+  .badge.ok { color: var(--mint); border-color: rgba(93,224,166,.4); background: rgba(93,224,166,.08); }
+  .badge.rej { color: var(--red); border-color: rgba(240,110,110,.35); background: rgba(240,110,110,.08); }
+  .badge.stage { color: var(--blue); border-color: rgba(111,178,255,.35); background: rgba(111,178,255,.08); }
+  .badge.warn { color: var(--gold); border-color: rgba(244,198,106,.4); background: rgba(244,198,106,.08); }
+  .drawer { display: none; background: var(--card); border: 1px solid var(--mint); border-radius: 12px; padding: 14px 16px; gap: 10px; }
+  .drawer.open { display: grid; }
+  .bar-row { display: grid; grid-template-columns: 165px 1fr 78px; gap: 8px; align-items: center; font-size: 12px; margin: 5px 0; }
+  .track { height: 10px; background: #0a0f13; border-radius: 99px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 99px; }
+  .vec { display: inline-flex; gap: 2px; align-items: center; vertical-align: middle; cursor: help; }
+  .vec span { display: inline-block; width: 8px; border-radius: 2px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div>
+      <h1>Microbot Studio</h1>
+      <div class="sub">Compare gameplay, model size and CPU time across training runs.</div>
+    </div>
+    <div class="controls">
+      <select id="gameFilter" onchange="onGameFilter()"><option value="all">All Games</option></select>
+      <select id="runSelect" onchange="selectRun(this.value)"></select>
+      <button type="button" class="primary" onclick="toggleDrawer()">+ Run Quick Test</button>
+      <button type="button" onclick="refreshRuns()">Refresh</button>
+      <span class="pill"><span class="dot" id="statusDot"></span><span id="statusText">loading...</span></span>
+    </div>
+  </div>
+  <div class="tabs">
+    <button type="button" class="active" data-tab="guide" onclick="openTab('guide')">Game results</button>
+    <button type="button" data-tab="race" onclick="openTab('race')">Apex Racer replays</button>
+    <button type="button" data-tab="obs" onclick="openTab('obs')">Watch Training Step-by-Step</button>
+    <button type="button" data-tab="scale" onclick="openTab('scale')">Download Size &amp; Speed</button>
+    <button type="button" data-tab="align" onclick="openTab('align')">How Each Bot Plays</button>
+  </div>
+</header>
+
+<main>
+  <div id="launchDrawer" class="drawer">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <h2>Run a Quick Test (Optional Custom Bot Style)</h2>
+      <button type="button" onclick="toggleDrawer()">Close</button>
+    </div>
+    <div class="sub">Trains a tiny bot in the background and streams each step live into the dashboard.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+      <select id="launchGame">
+        <option value="dodge">Bullet Dodge &amp; Collect (Dodging bullets + grabbing orbs)</option>
+        <option value="waves">Wave Commander (Tower defense + EMP timing)</option>
+        <option value="tactics">Micro Grid-Tactics (Turn-based squad skirmish)</option>
+      </select>
+      <input type="text" id="launchPrompt" placeholder="Describe a style, e.g. 'cautious defender'" style="flex:1;min-width:260px">
+      <button type="button" class="primary" onclick="launchJob()">Start Test</button>
+      <span id="launchMsg" class="sub"></span>
+    </div>
+  </div>
+
+  <div id="kpiGrid" class="grid4"></div>
+
+  <!-- Guide and measurements -->
+  <section id="pane-guide" class="pane active">
+    <div class="card" style="border-color:rgba(93,224,166,.35)">
+      <h2>How much bot fits in a kilobyte?</h2>
+      <div id="sampleCaption" class="cap"></div>
+      <div id="sampleTable" class="scroll"></div>
+      <div class="sub" style="margin-top:12px">Reproduce these examples with <code>npm run grade</code>. Each decision includes feature extraction, all model calls and action selection. The shared runtime and game code are separate from the model size.</div>
+    </div>
+
+    <div class="card">
+      <h2>Your local training runs</h2>
+      <div class="cap">Compare the hand-written script, the learned base bot, and the strongest swappable style side by side. Click <strong>See Full Details</strong> to inspect how that bot actually played.</div>
+      <div id="overviewGamesTable" class="scroll"></div>
+    </div>
+
+    <div class="card" style="border-color:rgba(183,140,255,.4)">
+      <h2>Int8 and ternary at similar download sizes</h2>
+      <div class="cap">Compare the actual compressed file sizes and game scores. Ternary weights take less space per parameter. Measure speed separately on your target CPU.</div>
+      <div id="overviewIsoBars" style="margin-bottom:12px"></div>
+      <div id="overviewIsoTable" class="scroll"></div>
+    </div>
+
+    <div class="card">
+      <h2>Control the difficulty</h2>
+      <div class="cap">Use the game adapter to delay observations, limit visibility and filter out illegal moves. With a simulator, increase <code>searchK</code> to try more moves before choosing. Include the cost of those simulations in your frame budget.</div>
+      <div>
+        <div class="mini">
+          <h3>Grid Tactics lookahead</h3>
+          <div id="sweepOthers" class="scroll"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Quick Setup Picker (Copy-Paste Starter Config)</h2>
+      <div class="cap">Pick your game type and download limit to get a ready-to-use starting setup.</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px">
+        <select id="genArchetype" onchange="renderSetupGenerator()">
+          <option value="sports">Sports / 360&deg; Field (Cricket, Soccer, Tennis)</option>
+          <option value="tactics">Turn-Based Tactics / Cards (Changing Unit Counts)</option>
+          <option value="action">Real-Time Action / Racing / Dodge</option>
+          <option value="ultra">Ultra-Tiny Mobile Web (&le; 2 KB download)</option>
+        </select>
+        <select id="genBudget" onchange="renderSetupGenerator()">
+          <option value="1.5">~1.5 KB download limit</option>
+          <option value="4" selected>~4 KB download limit (recommended)</option>
+          <option value="10">~10 KB download limit (extra precision)</option>
+        </select>
+      </div>
+      <div id="genRecSummary" class="sub" style="margin-bottom:8px"></div>
+      <pre id="genCode" class="mono" style="margin:0;background:#0a0f13;border:1px solid var(--line);border-radius:10px;padding:12px;font-size:11.5px;overflow-x:auto;color:var(--mint)"></pre>
+    </div>
+  </section>
+
+  <!-- TAB 1: WATCH TRAINING STEP-BY-STEP -->
+  <section id="pane-obs" class="pane">
+    <div class="card" style="padding:11px 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <span class="badge ok" id="runStateBadge">COMPLETED</span>
+          <button type="button" id="btnPause" onclick="controlRun('pause')">Pause</button>
+          <button type="button" id="btnResume" onclick="controlRun('resume')">Resume</button>
+          <button type="button" id="btnStop" onclick="controlRun('stop')">Stop</button>
+          <span class="sub" id="ctrlMsg"></span>
+        </div>
+        <div id="continueControls" style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+          <span class="sub">Train longer</span>
+          <select id="contSteps">
+            <option value="5">+5 steps</option>
+            <option value="10" selected>+10 steps</option>
+            <option value="25">+25 steps</option>
+            <option value="50">+50 steps</option>
+          </select>
+          <select id="contStage" onchange="document.getElementById('contPrompt').style.display=this.value==='personality'?'inline-block':'none'">
+            <option value="es">Trial &amp; Error Tuning</option>
+            <option value="bc">Copy Good Examples</option>
+            <option value="rl">Practice for Points</option>
+            <option value="league">Bot Tournament</option>
+            <option value="personality">Tune Custom Style</option>
+          </select>
+          <input type="text" id="contPrompt" placeholder="Describe style..." style="display:none;width:210px">
+          <button type="button" class="primary" onclick="continueRun()">Continue Training</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <div>
+          <h2>How Numbers Changed at Every Step</h2>
+          <div class="cap" id="curveSubtitle">Hover over any part of the chart to read exact numbers. Toggle between real scales and 0&ndash;100% comparison.</div>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+          <button type="button" id="scaleDualBtn" class="primary" onclick="setScaleMode('dual')">Real Scales (Left/Right)</button>
+          <button type="button" id="scaleNormBtn" onclick="setScaleMode('norm')">Percent Scale (0&ndash;100%)</button>
+          <span class="sub mono" id="stageLegend"></span>
+        </div>
+      </div>
+      <div class="chips" id="metricToggles"></div>
+      <div id="hoverReadout" class="sub mono" style="min-height:18px;margin-bottom:4px;color:var(--soft)"></div>
+      <div id="curveChart" class="scroll"></div>
+    </div>
+
+    <div class="card">
+      <h2>Full Step Log</h2>
+      <div class="cap">Every single round of training: what phase it was in, whether we kept the change, how long it took, how much math ran, and exact game stats.</div>
+      <div id="stepTable" class="scroll"></div>
+    </div>
+  </section>
+
+  <!-- TAB 2: DOWNLOAD SIZE & SPEED -->
+  <section id="pane-scale" class="pane">
+    <div id="scaleHintBanner" class="card" style="display:none;border-color:rgba(244,198,106,.45);padding:12px 16px"></div>
+    <div class="card" id="isoCard" style="display:none">
+      <h2>Int8 and ternary under a common size target</h2>
+      <div class="cap">Compare the packed sizes, scores and measured CPU times for each pair.</div>
+      <div id="isoBars" style="margin-bottom:12px"></div>
+      <div id="isoTable" class="scroll"></div>
+    </div>
+
+    <div class="card" id="archCard" style="display:none">
+      <h2>Different Ways the Bot &ldquo;Sees&rdquo; the Same Game</h2>
+      <div class="cap">Comparing Simple Numbers, 360&deg; Radar, Crowd Reader, and Radar + Crowd on the same game and budget.</div>
+      <div id="archTable" class="scroll"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <h2>Download Size (Compressed)</h2>
+        <div class="cap">Smaller files load faster in web browsers. Green = 8-bit, Purple = Compact math.</div>
+        <div id="sizeBars"></div>
+      </div>
+      <div class="card">
+        <h2>Decision Speed (Lower = Faster)</h2>
+        <div class="cap">Microseconds per forward pass on this machine. Full decisions can take multiple passes.</div>
+        <div id="latBars"></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>All Tested Bot Sizes (Tiny &rarr; Extra-Large)</h2>
+      <div id="scaleTable" class="scroll"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: HOW EACH BOT PLAYS -->
+  <section id="pane-align" class="pane">
+    <div class="card" id="takeawayCard" style="border-color:rgba(93,224,166,.35)">
+      <h2>What This Shows (In Plain English)</h2>
+      <div id="takeawayBody" style="display:grid;gap:6px;font-size:12.5px;color:var(--soft);margin-top:6px"></div>
+    </div>
+
+    <div class="card">
+      <h2>Hand-Written Script vs Base Bot vs Swappable Styles</h2>
+      <div class="cap">One tiny base bot plus swappable style files (~64&ndash;128 bytes each) shaped from plain-English descriptions. Colored numbers in parentheses show how much each style shifts play away from the base bot.</div>
+      <div id="compTable" class="scroll"></div>
+    </div>
+
+    <div class="grid2">
+      <div class="card" id="leagueCard">
+        <h2>Bot Tournament Ranking Over Time</h2>
+        <div class="cap">Higher rating means the bot beats more hand-written opponents and earlier versions of itself.</div>
+        <div id="leagueChart"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: INTERACTIVE 60 FPS RACE & TRAINING EVOLUTION VIEWER -->
+  <section id="pane-race" class="pane">
+    <div class="card" style="padding:12px 16px">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <strong>Apex Racer</strong>
+          <select id="raceCat" onchange="onRacePickerChange()">
+            <option value="gp">8-Car Grand Prix (Models + Scripts)</option>
+            <option value="persona">Personalities vs Blockers</option>
+            <option value="evo">Training Over Time (Ep 0 &rarr; PPO Pro)</option>
+          </select>
+          <select id="raceMap" onchange="onRacePickerChange()"></select>
+        </div>
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+          <button type="button" class="primary" id="racePlayBtn" onclick="toggleRacePlay()">Pause</button>
+          <button type="button" onclick="restartRace()">Restart</button>
+          <select id="raceSpeed" onchange="raceState.speed=Number(this.value)">
+            <option value="0.5">0.5&times;</option>
+            <option value="1" selected>1&times;</option>
+            <option value="2">2&times;</option>
+            <option value="4">4&times;</option>
+          </select>
+          <label class="sub" style="display:inline-flex;align-items:center;gap:4px;cursor:pointer">
+            <input type="checkbox" id="raceTrails" checked onchange="raceState.trails=this.checked"> Trails
+          </label>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:10px">
+        <span class="sub mono" id="raceTimeLabel" style="min-width:96px">0.0s / 0.0s</span>
+        <input type="range" id="raceScrub" min="0" max="100" value="0" oninput="scrubRace(this.value)" style="flex:1;accent-color:#5de0a6">
+        <span class="sub mono" id="raceHint" style="font-size:11px">Click any car to highlight</span>
+      </div>
+    </div>
+
+    <div id="raceEmpty" class="card" style="display:none">
+      <h2>No Race Replays Found Yet</h2>
+      <div class="sub">Run <code>npm run race:apex</code> to generate the Apex Racer championship and replays.</div>
+    </div>
+
+    <div id="raceStage" style="display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:14px;align-items:start">
+      <div class="card" style="padding:10px">
+        <canvas id="raceCanvas" width="900" height="540" style="width:100%;height:auto;display:block;border-radius:10px;background:#0a1015;cursor:pointer"></canvas>
+        <div class="sub" style="display:flex;gap:14px;flex-wrap:wrap;margin-top:8px;padding:0 4px">
+          <span><span style="color:#f4c66a">&#9632;</span> Boost Strip</span>
+          <span><span style="color:#58d5f7">&#9632;</span> Ice / Drift Pad</span>
+          <span><span style="color:#5de0a6">&#9632;</span> Grip Apex Pad</span>
+          <span><span style="color:#404c59">&#9632;</span> Gravel Runoff</span>
+          <span><span style="color:#f06e6e">&#9632;</span> Brake Lights</span>
+          <span><span style="color:#6fb2ff">&#9656;</span> Nitro Flame</span>
+          <span><span style="color:#5de0a6">&#9675;</span> Overtake</span>
+          <span><span style="color:#ff8c42">&#9675;</span> Block / Contact</span>
+        </div>
+      </div>
+      <div style="display:grid;gap:12px">
+        <div class="card" style="padding:12px">
+          <h3>Live Standings</h3>
+          <div id="raceLiveBoard" style="display:grid;gap:4px"></div>
+        </div>
+        <div class="card" style="padding:12px">
+          <h3>Live Race Events</h3>
+          <div id="raceEventFeed" style="display:grid;gap:4px;max-height:210px;overflow-y:auto;font-size:11.5px"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="champSummaryWrap" style="display:grid;gap:16px">
+      <div class="card">
+        <h2 id="champ1Title">Overall 8-Car Championship</h2>
+        <div class="cap">Starting grid positions rotated fairly across every race so P1 launch advantage never skews win rate.</div>
+        <div id="champ1Table" class="scroll"></div>
+      </div>
+      <div class="card">
+        <h2>Per-Map Winners (Seen vs. Held-Out Unseen Zero-Shot)</h2>
+        <div id="champMapCards" class="grid4"></div>
+      </div>
+      <div class="card">
+        <h2 id="champ2Title">Personality &amp; Blocking Showdown</h2>
+        <div class="cap">All FiLM racecraft chips run on the exact same frozen base model — swapping only 128 bytes each.</div>
+        <div id="champ2Table" class="scroll"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+const PALETTE = ['#5de0a6', '#6fb2ff', '#f4c66a', '#b78cff', '#f06e6e', '#4fd1c5', '#ffa94d'];
+const STAGE_COLORS = ['rgba(111,178,255,.10)', 'rgba(93,224,166,.10)', 'rgba(244,198,106,.10)', 'rgba(183,140,255,.10)', 'rgba(240,110,110,.09)'];
+
+const METRIC_LABELS = {
+  score: 'Overall Score',
+  bestScore: 'Best Score',
+  avgSpeed: 'Avg Speed',
+  offTrackPct: 'Went Off-Track %',
+  avgSlip: 'Tire Slide',
+  crashRate: 'Crash Rate %',
+  winRate: 'Win Rate %',
+  hpRemaining: 'Health Left',
+  damageDealt: 'Damage Dealt',
+  coverUsage: 'Used Cover %',
+  mobility: 'Movement Score',
+  turns: 'Turns to Finish',
+  survivalPct: 'Survived %',
+  baseHpLeft: 'Base Health %',
+  kills: 'Enemies Stopped',
+  breaches: 'Enemies Slipped By',
+  empEfficiency: 'EMP Blast Stops',
+  orbsCollected: 'Orbs Grabbed',
+  hitsTaken: 'Hits Taken',
+  nearMisses: 'Close Dodges',
+  dashUsed: 'Dashes Used',
+  actionEntropy: 'Move Variety',
+  entropy: 'Move Variety',
+  valAcc: 'Matches script %',
+  top2Acc: 'Top-2 script match %',
+  humanAlign: 'Script agreement %',
+  valLoss: 'Mistake Rate',
+  floatLoss: 'Ideal Mistake Rate',
+  quantGap: 'Compression Loss',
+  sparsity: 'Unused Weights %',
+  taskScore: 'Game Points',
+  humanLoss: 'Drift from script',
+  avgReturn: 'Avg Match Reward',
+  policyLoss: 'Policy Shift',
+  klToRef: 'Drift from Base',
+  elo: 'Tournament Rating',
+  poolSize: 'Opponents in Pool',
+  popMean: 'Avg Try Score',
+  popStd: 'Try Spread',
+};
+
+const STAGE_LABELS = {
+  bc: 'Copy Examples',
+  es: 'Trial & Error',
+  rl: 'Practice',
+  league: 'Tournament',
+  personality: 'Style Tuning',
+  train: 'Training',
+};
+
+const ARCH_LABELS = {
+  'flat-mlp': 'Simple Numbers',
+  'polar-conv': '360° Radar',
+  'set-pool': 'Crowd Reader',
+  'hybrid-polar-set': 'Radar + Crowd',
+};
+
+const KIND_LABELS = {
+  static: 'Script',
+  base: 'Base Bot',
+  personality: 'Style Chip',
+};
+
+const GAME_STORIES = {
+  tactics: { whatGameIs: 'A duel on a grid. Each turn, choose between moving, attacking and using cover.' },
+  dodge: { whatGameIs: 'Collect energy orbs while avoiding moving projectiles and a shrinking boundary.' },
+  waves: { whatGameIs: 'Spend energy to defend three lanes against waves of enemies.' },
+};
+
+function humanMetricName(k) { return METRIC_LABELS[k] || k; }
+function humanStageName(s) { return STAGE_LABELS[s] || s; }
+function humanArchName(a) { return ARCH_LABELS[a] || a; }
+function humanKindLabel(k) { return KIND_LABELS[k] || k; }
+
+let allRuns = [];
+let overviewData = null;
+let currentRunId = null;
+let currentData = null;
+let activeMetrics = new Set(['score', 'bestScore']);
+let scaleMode = 'dual';
+let sse = null;
+
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtB = (b) => b == null ? '-' : (b < 1024 ? b + ' B' : (b / 1024).toFixed(2) + ' KB');
+const fmtNum = (n) => {
+  if (n == null || !Number.isFinite(Number(n))) return '-';
+  const x = Number(n);
+  if (Math.abs(x) >= 1e9) return (x / 1e9).toFixed(2) + 'B';
+  if (Math.abs(x) >= 1e6) return (x / 1e6).toFixed(2) + 'M';
+  if (Math.abs(x) >= 1e3) return (x / 1e3).toFixed(1) + 'K';
+  return Number.isInteger(x) ? String(x) : x.toFixed(2);
+};
+
+function openTab(id) {
+  document.querySelectorAll('.tabs button').forEach((b) => b.classList.toggle('active', b.dataset.tab === id));
+  document.querySelectorAll('.pane').forEach((p) => p.classList.toggle('active', p.id === 'pane-' + id));
+  if (id === 'race') ensureRaceViewerLoaded();
+}
+
+function toggleDrawer() {
+  document.getElementById('launchDrawer').classList.toggle('open');
+}
+
+async function refreshRuns() {
+  try {
+    const [res, ovRes] = await Promise.all([fetch('/api/runs'), fetch('/api/overview')]);
+    const data = await res.json();
+    overviewData = ovRes.ok ? await ovRes.json() : null;
+    allRuns = data.runs || [];
+    if (overviewData) renderGuide();
+    const job = data.activeJob;
+    const dot = document.getElementById('statusDot');
+    const txt = document.getElementById('statusText');
+    if (job && job.status === 'running') {
+      dot.className = 'dot warn';
+      txt.textContent = `training ${job.game}...`;
+    } else {
+      dot.className = 'dot';
+      txt.textContent = `${allRuns.length} game${allRuns.length === 1 ? '' : 's'} ready`;
+    }
+
+    const games = [...new Map(allRuns.map((r) => [r.game, r.gameLabel || r.game])).entries()];
+    const gf = document.getElementById('gameFilter');
+    const prevG = gf.value;
+    gf.innerHTML = '<option value="all">All Games</option>' + games.map(([k, v]) => `<option value="${esc(k)}">${esc(v)}</option>`).join('');
+    if (games.some(([k]) => k === prevG)) gf.value = prevG;
+    populateRunSelect();
+  } catch (err) {
+    document.getElementById('statusText').textContent = 'offline';
+  }
+}
+
+function populateRunSelect() {
+  const g = document.getElementById('gameFilter').value;
+  const list = g === 'all' ? allRuns : allRuns.filter((r) => r.game === g);
+  const sel = document.getElementById('runSelect');
+  sel.innerHTML = list.map((r) => `<option value="${esc(r.id)}">${esc(r.gameLabel || r.game)}</option>`).join('');
+  if (list.length) {
+    const pick = list.some((r) => r.id === currentRunId) ? currentRunId : list[0].id;
+    sel.value = pick;
+    selectRun(pick);
+  }
+}
+
+function onGameFilter() { populateRunSelect(); }
+
+function setScaleMode(m) {
+  scaleMode = m;
+  document.getElementById('scaleDualBtn').classList.toggle('primary', m === 'dual');
+  document.getElementById('scaleNormBtn').classList.toggle('primary', m === 'norm');
+  renderObservatory();
+}
+
+function updateRunBadge(status) {
+  const b = document.getElementById('runStateBadge');
+  if (!b) return;
+  const map = { completed: 'FINISHED', running: 'RUNNING', paused: 'PAUSED', stopped: 'STOPPED' };
+  b.textContent = map[status] || (status || 'FINISHED').toUpperCase();
+  b.className = 'badge ' + (status === 'running' ? 'stage' : (status === 'paused' ? 'warn' : (status === 'stopped' ? 'rej' : 'ok')));
+  const isActive = status === 'running' || status === 'paused';
+  const bp = document.getElementById('btnPause');
+  const br = document.getElementById('btnResume');
+  const bs = document.getElementById('btnStop');
+  if (bp) bp.disabled = status !== 'running';
+  if (br) br.disabled = status !== 'paused';
+  if (bs) bs.disabled = !isActive;
+}
+
+function attachStream(id) {
+  if (sse) { sse.close(); sse = null; }
+  sse = new EventSource('/api/runs/' + encodeURIComponent(id) + '/stream');
+  sse.addEventListener('step', (ev) => {
+    try {
+      currentData.steps.push(JSON.parse(ev.data));
+      renderKPIs();
+      renderObservatory();
+    } catch { /* ignore */ }
+  });
+  sse.addEventListener('status', (ev) => {
+    try {
+      const s = JSON.parse(ev.data).status;
+      if (currentData?.run) currentData.run.status = s;
+      updateRunBadge(s);
+    } catch { /* ignore */ }
+  });
+  sse.addEventListener('eval', async () => {
+    try {
+      const fresh = await (await fetch('/api/runs/' + encodeURIComponent(id))).json();
+      currentData.eval = fresh.eval;
+      renderAlignmentAndLeague();
+    } catch { /* ignore */ }
+  });
+  sse.addEventListener('done', async (ev) => {
+    sse.close(); sse = null;
+    try {
+      const s = JSON.parse(ev.data).status;
+      if (currentData?.run) currentData.run.status = s;
+      updateRunBadge(s);
+    } catch { /* ignore */ }
+    const fresh = await (await fetch('/api/runs/' + encodeURIComponent(id))).json();
+    currentData = fresh;
+    renderAll();
+    refreshRuns();
+  });
+}
+
+async function controlRun(action) {
+  if (!currentRunId) return;
+  const msg = document.getElementById('ctrlMsg');
+  const res = await fetch(`/api/runs/${encodeURIComponent(currentRunId)}/${action}`, { method: 'POST' });
+  const data = await res.json();
+  msg.textContent = res.ok ? `Done: ${action}` : (data.error || 'Could not update');
+  if (res.ok && action === 'pause') updateRunBadge('paused');
+  if (res.ok && action === 'resume') updateRunBadge('running');
+  setTimeout(() => { if (msg.textContent.startsWith('Done:')) msg.textContent = ''; }, 2500);
+}
+
+async function continueRun() {
+  if (!currentRunId) return;
+  const extraSteps = Number(document.getElementById('contSteps').value || 10);
+  const stage = document.getElementById('contStage').value;
+  const prompt = document.getElementById('contPrompt').value.trim();
+  const msg = document.getElementById('ctrlMsg');
+  msg.textContent = `Adding +${extraSteps} ${humanStageName(stage)} steps...`;
+  const res = await fetch(`/api/runs/${encodeURIComponent(currentRunId)}/continue`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ extraSteps, stage, prompt: prompt || undefined }),
+  });
+  const data = await res.json();
+  if (!res.ok) { msg.textContent = data.error || 'Failed to start'; return; }
+  if (currentData?.run) currentData.run.status = 'running';
+  updateRunBadge('running');
+  msg.textContent = `Running +${extraSteps} steps (${humanStageName(stage)})`;
+  attachStream(currentRunId);
+}
+
+async function selectRun(id) {
+  if (!id) return;
+  currentRunId = id;
+  if (sse) { sse.close(); sse = null; }
+  const res = await fetch('/api/runs/' + encodeURIComponent(id));
+  currentData = await res.json();
+  pickDefaultMetrics(currentData.steps || []);
+  updateRunBadge(currentData.run?.status);
+  renderAll();
+  if (currentData.run?.status === 'running' || currentData.run?.status === 'paused') {
+    attachStream(id);
+  }
+}
+
+function pickDefaultMetrics(steps) {
+  const available = discoverMetricKeys(steps);
+  const preferred = ['score', 'bestScore', 'valAcc', 'humanAlign', 'winRate', 'elo', 'klToRef', 'entropy'];
+  activeMetrics = new Set(preferred.filter((k) => available.includes(k)).slice(0, 4));
+  if (!activeMetrics.size && available.length) activeMetrics.add(available[0]);
+}
+
+function discoverMetricKeys(steps) {
+  const keys = new Set(['score', 'bestScore']);
+  for (const s of steps) {
+    if (s.elo != null) keys.add('elo');
+    for (const k of Object.keys(s.metrics || {})) {
+      if (typeof s.metrics[k] === 'number' && !k.startsWith('vs_')) keys.add(k);
+    }
+  }
+  return [...keys];
+}
+
+function getMetricVal(s, key) {
+  if (key === 'score') return s.score;
+  if (key === 'bestScore') return s.bestScore;
+  if (key === 'elo') return s.elo ?? s.metrics?.elo;
+  return s.metrics?.[key];
+}
+
+function renderAll() {
+  if (!currentData?.run) return;
+  const game = currentData.run.game;
+  document.getElementById('continueControls').style.display = game === 'racer' ? 'none' : 'flex';
+  const stages = document.getElementById('contStage');
+  for (const option of stages.options) {
+    option.disabled = (option.value === 'league' && game !== 'tactics')
+      || (option.value === 'rl' && game === 'dodge');
+  }
+  if (stages.selectedOptions[0].disabled) stages.value = 'es';
+  renderKPIs();
+  renderObservatory();
+  renderScaling();
+  renderAlignmentAndLeague();
+}
+
+function renderKPIs() {
+  const r = currentData.run;
+  const steps = currentData.steps || [];
+  const totalMs = r.totalMs || (steps.length ? steps[steps.length - 1].elapsedMs : 0);
+  const avgStepMs = steps.length ? (steps.reduce((a, s) => a + (s.stepMs || 0), 0) / steps.length) : 0;
+  const totalFwd = r.totalForwardPasses || steps.reduce((a, s) => a + (s.compute?.forwardPasses || 0), 0);
+  const totalMacs = r.totalMacs || steps.reduce((a, s) => a + (s.compute?.macs || 0), 0);
+  const accepted = r.acceptedSteps ?? steps.filter((s) => s.accepted).length;
+  const cards = [
+    { k: 'Training Time', v: (totalMs / 1000).toFixed(1) + 's', s: `${steps.length} rounds · ~${avgStepMs.toFixed(0)} ms each` },
+    { k: 'Total Practice Work', v: fmtNum(totalFwd) + ' tries', s: `${fmtNum(totalMacs)} math ops · ran on ${esc(r.backend || 'js')}` },
+    { k: 'Download Size', v: fmtB(r.gzBytes || r.wireBytes), s: `${fmtB(r.wireBytes)} uncompressed · ${fmtNum(r.params)} connections` },
+    { k: 'Model space in arena', v: fmtB(r.arenaBytes), s: `${accepted}/${steps.length} updates kept · ${fmtNum(r.macsPerForward)} ops/move` },
+  ];
+  document.getElementById('kpiGrid').innerHTML = cards.map((c) => `
+    <div class="card kpi"><div class="k">${esc(c.k)}</div><div class="v">${esc(c.v)}</div><div class="s">${esc(c.s)}</div></div>
+  `).join('');
+}
+
+function renderObservatory() {
+  const steps = currentData.steps || [];
+  const keys = discoverMetricKeys(steps);
+  document.getElementById('metricToggles').innerHTML = keys.map((k, idx) => {
+    const col = PALETTE[idx % PALETTE.length];
+    const on = activeMetrics.has(k);
+    return `<span class="chip ${on ? 'on' : ''}" title="${esc(k)}" onclick="toggleMetric('${esc(k)}')"><i style="background:${col}"></i>${esc(humanMetricName(k))}</span>`;
+  }).join('');
+
+  if (!steps.length) {
+    document.getElementById('curveChart').innerHTML = '<div class="sub">No training steps recorded yet.</div>';
+    document.getElementById('stepTable').innerHTML = '';
+    return;
+  }
+
+  const stages = [];
+  for (let i = 0; i < steps.length; i++) {
+    const st = steps[i].stage || 'train';
+    if (!stages.length || stages[stages.length - 1].name !== st) stages.push({ name: st, start: i, end: i });
+    else stages[stages.length - 1].end = i;
+  }
+  document.getElementById('stageLegend').textContent = stages.map((s) => `${humanStageName(s.name)} (${s.end - s.start + 1})`).join(' -> ');
+
+  const W = 1020;
+  const H = 290;
+  const pad = { l: 74, r: 74, t: 26, b: 36 };
+  const pw = W - pad.l - pad.r;
+  const ph = H - pad.t - pad.b;
+  const xAt = (i) => pad.l + (steps.length === 1 ? pw / 2 : (i / (steps.length - 1)) * pw);
+
+  const stageRects = stages.map((s, si) => {
+    const x0 = xAt(s.start) - (si === 0 ? 4 : 0);
+    const x1 = xAt(s.end) + 4;
+    const fill = STAGE_COLORS[si % STAGE_COLORS.length];
+    const labelX = (x0 + x1) / 2;
+    return `<rect x="${x0.toFixed(1)}" y="${pad.t}" width="${Math.max(4, x1 - x0).toFixed(1)}" height="${ph}" fill="${fill}"/>` +
+           `<text x="${labelX.toFixed(1)}" y="${pad.t - 8}" text-anchor="middle" fill="#889caf" font-size="9.5">${esc(humanStageName(s.name))}</text>`;
+  }).join('');
+
+  const activeList = [...activeMetrics].filter((k) => keys.includes(k));
+  const seriesStats = activeList.map((k) => {
+    const col = PALETTE[keys.indexOf(k) % PALETTE.length];
+    const vals = steps.map((s) => getMetricVal(s, k));
+    const nums = vals.filter((v) => typeof v === 'number' && Number.isFinite(v));
+    let mn = nums.length ? Math.min(...nums) : 0;
+    let mx = nums.length ? Math.max(...nums) : 1;
+    if (mx - mn < 1e-6) { mn -= 1; mx += 1; }
+    const padSpan = (mx - mn) * 0.08;
+    return { key: k, label: humanMetricName(k), col, vals, mn: mn - padSpan, mx: mx + padSpan, rawMin: mn, rawMax: mx, lastV: nums[nums.length - 1] };
+  });
+
+  const ticks = 4;
+  let gridSvg = '';
+  const sLeft = seriesStats[0];
+  const sRight = scaleMode === 'dual' && seriesStats.length >= 2 ? seriesStats[1] : null;
+  for (let t = 0; t <= ticks; t++) {
+    const frac = t / ticks;
+    const y = (pad.t + ph - frac * ph).toFixed(1);
+    gridSvg += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#243544" stroke-dasharray="${t === 0 ? '' : '3 3'}" stroke-width="1"/>`;
+    if (scaleMode === 'norm') {
+      gridSvg += `<text x="${pad.l - 8}" y="${Number(y) + 3.5}" text-anchor="end" fill="#889caf" font-size="10">${Math.round(frac * 100)}%</text>`;
+    } else if (sLeft) {
+      const lv = sLeft.mn + frac * (sLeft.mx - sLeft.mn);
+      gridSvg += `<text x="${pad.l - 8}" y="${Number(y) + 3.5}" text-anchor="end" fill="${sLeft.col}" font-size="10">${fmtNum(lv)}</text>`;
+    }
+    if (sRight) {
+      const rv = sRight.mn + frac * (sRight.mx - sRight.mn);
+      gridSvg += `<text x="${W - pad.r + 8}" y="${Number(y) + 3.5}" text-anchor="start" fill="${sRight.col}" font-size="10">${fmtNum(rv)}</text>`;
+    }
+  }
+  if (scaleMode === 'dual' && sLeft) {
+    gridSvg += `<text x="10" y="${pad.t + 10}" fill="${sLeft.col}" font-size="9.5" font-weight="600">${esc(sLeft.label)} (L)</text>`;
+  }
+  if (sRight) {
+    gridSvg += `<text x="${W - 8}" y="${pad.t + 10}" text-anchor="end" fill="${sRight.col}" font-size="9.5" font-weight="600">${esc(sRight.label)} (R)</text>`;
+  }
+
+  const xTicksCount = Math.min(8, Math.max(2, steps.length));
+  let xAxisSvg = '';
+  for (let ti = 0; ti < xTicksCount; ti++) {
+    const idx = Math.round((ti / Math.max(1, xTicksCount - 1)) * (steps.length - 1));
+    const x = xAt(idx).toFixed(1);
+    xAxisSvg += `<line x1="${x}" y1="${pad.t}" x2="${x}" y2="${pad.t + ph}" stroke="#1c2a36" stroke-width="1"/>`;
+    xAxisSvg += `<text x="${x}" y="${H - 12}" text-anchor="middle" fill="#889caf" font-size="10">${idx + 1}</text>`;
+  }
+
+  const seriesSvg = seriesStats.map((st, si) => {
+    const yAt = (v) => pad.t + ph - ((v - st.mn) / (st.mx - st.mn)) * ph;
+    let d = '';
+    const dots = [];
+    for (let i = 0; i < st.vals.length; i++) {
+      const v = st.vals[i];
+      if (typeof v !== 'number' || !Number.isFinite(v)) continue;
+      const x = xAt(i).toFixed(1);
+      const y = yAt(v).toFixed(1);
+      d += (d ? ' L' : 'M') + x + ' ' + y;
+      const acc = steps[i].accepted;
+      dots.push(`<circle cx="${x}" cy="${y}" r="${acc ? 2.8 : 2.1}" fill="${acc ? st.col : '#0b1014'}" stroke="${st.col}" stroke-width="1.2"/>`);
+    }
+    return `<path d="${d}" fill="none" stroke="${st.col}" stroke-width="2" stroke-linejoin="round"/>` + dots.join('') +
+           `<text x="${pad.l + 6}" y="${pad.t + 14 + si * 13}" fill="${st.col}" font-size="10">${esc(st.label)}: low ${fmtNum(st.rawMin)} · now ${fmtNum(st.lastV)} · high ${fmtNum(st.rawMax)}</text>`;
+  }).join('');
+
+  const colW = steps.length > 1 ? pw / (steps.length - 1) : pw;
+  const hoverSvg = steps.map((s, i) => {
+    const x = Math.max(pad.l, xAt(i) - colW / 2).toFixed(1);
+    const info = seriesStats.map((st) => `${st.label}: ${fmtNum(getMetricVal(s, st.key))}`).join(' · ');
+    return `<rect x="${x}" y="${pad.t}" width="${colW.toFixed(1)}" height="${ph}" fill="transparent" onmouseenter="showHover(${i}, '${esc(humanStageName(s.stage))}', ${s.accepted}, '${esc(info)}')" onmouseleave="document.getElementById('hoverReadout').textContent=''"/>`;
+  }).join('');
+
+  document.getElementById('curveChart').innerHTML = `
+    <svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:640px;height:auto">
+      ${stageRects}
+      ${xAxisSvg}
+      ${gridSvg}
+      <line x1="${pad.l}" y1="${pad.t + ph}" x2="${W - pad.r}" y2="${pad.t + ph}" stroke="#354b5e"/>
+      <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t + ph}" stroke="#354b5e"/>
+      ${seriesSvg}
+      ${hoverSvg}
+      <text x="${W / 2}" y="${H - 1}" text-anchor="middle" fill="#6b8194" font-size="9.5">Training Step</text>
+    </svg>`;
+
+  const mCols = keys.filter((k) => k !== 'score' && k !== 'bestScore').slice(0, 6);
+  const head = `<tr><th>#</th><th>Phase</th><th>Kept?</th><th>Score</th><th>Best So Far</th><th>ms</th><th>Tries</th><th>Math Ops</th>${mCols.map((c) => `<th title="${esc(c)}">${esc(humanMetricName(c))}</th>`).join('')}<th>Note</th></tr>`;
+  const rows = steps.map((s, idx) => `<tr>
+    <td class="mono">${idx + 1}</td>
+    <td><span class="badge stage">${esc(humanStageName(s.stage))}</span></td>
+    <td><span class="badge ${s.accepted ? 'ok' : 'rej'}">${s.accepted ? 'KEPT' : 'SKIPPED'}</span></td>
+    <td class="mono">${fmtNum(s.score)}</td>
+    <td class="mono pos">${fmtNum(s.bestScore)}</td>
+    <td class="mono">${s.stepMs ?? '-'}</td>
+    <td class="mono">${fmtNum(s.compute?.forwardPasses)}</td>
+    <td class="mono">${fmtNum(s.compute?.macs)}</td>
+    ${mCols.map((c) => `<td class="mono">${fmtNum(getMetricVal(s, c))}</td>`).join('')}
+    <td class="sub">${esc(s.note || '')}</td>
+  </tr>`).join('');
+  document.getElementById('stepTable').innerHTML = `<table><thead>${head}</thead><tbody>${rows}</tbody></table>`;
+}
+
+function showHover(idx, stage, accepted, info) {
+  document.getElementById('hoverReadout').textContent = `Step ${idx + 1} [${stage}] (${accepted ? 'KEPT' : 'SKIPPED'}) — ${info}`;
+}
+
+function toggleMetric(k) {
+  if (activeMetrics.has(k)) activeMetrics.delete(k);
+  else activeMetrics.add(k);
+  renderObservatory();
+}
+
+function barAxisRuler(maxVal, unitFn) {
+  const vals = [0, 0.25, 0.5, 0.75, 1].map((f) => unitFn(maxVal * f));
+  return `<div class="bar-row" style="margin-top:2px"><span></span><div style="display:flex;justify-content:space-between;border-top:1px solid #243544;padding-top:3px;font-size:10px;color:#889caf" class="mono">${vals.map((v) => `<span>${esc(v)}</span>`).join('')}</div><span></span></div>`;
+}
+
+function renderScaling() {
+  const ev = currentData.eval || {};
+  const isoRows = ev.isoByte || [];
+  const archRows = ev.archCompare || [];
+  const hint = document.getElementById('scaleHintBanner');
+  if (!isoRows.length && !archRows.length) {
+    hint.style.display = 'block';
+    hint.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+      <span class="sub">This game doesn&rsquo;t have its own same-size or &ldquo;bot eyes&rdquo; sweep. You can see all cross-game results on <strong>Game results</strong>, or jump to:</span>
+      <span style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="primary" onclick="selectRun('bullet-dodge-full')">Bullet Dodge (4 Eyes + 4 Sizes)</button>
+        <button type="button" onclick="selectRun('wave-commander-full')">Wave Commander (3 Eyes + 3 Sizes)</button>
+        <button type="button" onclick="openTab('guide')">Open Overview</button>
+      </span>
+    </div>`;
+  } else {
+    hint.style.display = 'none';
+  }
+  const isoCard = document.getElementById('isoCard');
+  if (isoRows.length) {
+    isoCard.style.display = 'block';
+    const maxScore = Math.max(...isoRows.flatMap((r) => [r.int8?.score || 0, r.ternary?.score || 0]), 1);
+    document.getElementById('isoBars').innerHTML = isoRows.map((r) => {
+      const ip = Math.max(2, ((r.int8?.score || 0) / maxScore) * 100);
+      const tp = Math.max(2, ((r.ternary?.score || 0) / maxScore) * 100);
+      return `<div class="bar-row"><span class="mono">~${fmtB(r.targetBytes)} <span class="badge stage">${r.paramMultiplier}&times; conn.</span></span><div>
+        <div class="track" style="height:7px;margin-bottom:2px"><div class="fill" style="width:${ip.toFixed(1)}%;background:#5de0a6"></div></div>
+        <div class="track" style="height:7px"><div class="fill" style="width:${tp.toFixed(1)}%;background:#b78cff"></div></div>
+      </div><span class="mono" style="text-align:right">${r.int8?.score ?? '-'}/${r.ternary?.score ?? '-'}</span></div>`;
+    }).join('') + barAxisRuler(maxScore, (v) => fmtNum(v) + ' pts') + '<div class="sub" style="margin-top:6px"><span class="pos">&#9632; Normal 8-bit Score</span> &nbsp; <span style="color:#b78cff">&#9632; Ternary score</span></div>';
+
+    const iHead = `<tr><th>Download Budget</th><th>Connections (8-bit / Compact)</th><th>More Connections</th><th>File Size (8-bit / Compact)</th><th>Matches script</th><th>Game Score</th><th>Speed WASM (8-bit / Compact)</th><th>JS (8-bit / Compact)</th></tr>`;
+    const iBody = isoRows.map((r) => `<tr>
+      <td class="mono">~${fmtB(r.targetBytes)}</td>
+      <td class="mono">${fmtNum(r.int8?.params)} / <strong style="color:#b78cff">${fmtNum(r.ternary?.params)}</strong></td>
+      <td class="mono pos">${r.paramMultiplier}&times;</td>
+      <td class="mono">${fmtB(r.int8?.wireBytes)} / ${fmtB(r.ternary?.wireBytes)}</td>
+      <td class="mono">${r.int8?.valAcc ?? '-'}% / ${r.ternary?.valAcc ?? '-'}%</td>
+      <td class="mono">${r.int8?.score ?? '-'} / ${r.ternary?.score ?? '-'}</td>
+      <td class="mono pos">${r.int8?.usSimd ?? '-'} / ${r.ternary?.usSimd ?? '-'} &micro;s</td>
+      <td class="mono warn">${r.int8?.usJs ?? '-'} / ${r.ternary?.usJs ?? '-'} &micro;s</td>
+    </tr>`).join('');
+    document.getElementById('isoTable').innerHTML = `<table><thead>${iHead}</thead><tbody>${iBody}</tbody></table>`;
+  } else {
+    isoCard.style.display = 'none';
+  }
+
+  const archCard = document.getElementById('archCard');
+  if (archRows.length) {
+    archCard.style.display = 'block';
+    const aHead = `<tr><th>Bot Eyes</th><th>Raw Size</th><th>Download (gz)</th><th>RAM Used</th><th>Connections</th><th>Matches script</th><th>Game Score</th><th>WASM (&micro;s)</th><th>JS (&micro;s)</th></tr>`;
+    const aBody = archRows.map((a) => `<tr>
+      <td><strong>${esc(humanArchName(a.archType))}</strong> <span class="tag">${esc(a.archType)}</span></td>
+      <td class="mono">${fmtB(a.wireBytes)}</td>
+      <td class="mono">${fmtB(a.gzBytes)}</td>
+      <td class="mono">${fmtB(a.arenaBytes)}</td>
+      <td class="mono">${fmtNum(a.params)}</td>
+      <td class="mono">${a.valAcc ?? '-'}%</td>
+      <td class="mono pos">${a.score ?? '-'}</td>
+      <td class="mono pos">${a.usSimd ?? '-'}</td>
+      <td class="mono warn">${a.usJs ?? '-'}</td>
+    </tr>`).join('');
+    document.getElementById('archTable').innerHTML = `<table><thead>${aHead}</thead><tbody>${aBody}</tbody></table>`;
+  } else {
+    archCard.style.display = 'none';
+  }
+
+  const rows = ev.scaling || [];
+  if (!rows.length) {
+    document.getElementById('sizeBars').innerHTML = '<div class="sub">No size comparison data in this run.</div>';
+    document.getElementById('latBars').innerHTML = '';
+    document.getElementById('scaleTable').innerHTML = '';
+    return;
+  }
+  const maxGz = Math.max(...rows.map((r) => r.gzBytes || r.wireBytes || 1));
+  const maxUs = Math.max(...rows.map((r) => Math.max(r.usSimd || 0, r.usJs || 0)), 1);
+
+  document.getElementById('sizeBars').innerHTML = rows.map((r) => {
+    const pct = ((r.gzBytes || r.wireBytes || 0) / maxGz) * 100;
+    const col = r.quant === 'ternary' ? '#b78cff' : '#5de0a6';
+    return `<div class="bar-row"><span class="mono">${esc(r.label)}</span><div class="track"><div class="fill" style="width:${pct.toFixed(1)}%;background:${col}"></div></div><span class="mono" style="text-align:right">${fmtB(r.gzBytes || r.wireBytes)}</span></div>`;
+  }).join('') + barAxisRuler(maxGz, (v) => fmtB(Math.round(v)));
+
+  document.getElementById('latBars').innerHTML = rows.map((r) => {
+    const sp = ((r.usSimd || 0) / maxUs) * 100;
+    const jp = ((r.usJs || 0) / maxUs) * 100;
+    return `<div class="bar-row"><span class="mono">${esc(r.label)}</span><div>
+      <div class="track" style="height:6px;margin-bottom:2px"><div class="fill" style="width:${sp.toFixed(1)}%;background:#5de0a6"></div></div>
+      <div class="track" style="height:6px"><div class="fill" style="width:${jp.toFixed(1)}%;background:#f4c66a"></div></div>
+    </div><span class="mono" style="text-align:right">${r.usSimd}/${r.usJs}&micro;s</span></div>`;
+  }).join('') + barAxisRuler(maxUs, (v) => v.toFixed(v < 10 ? 1 : 0) + 'µs') + '<div class="sub" style="margin-top:6px"><span class="pos">&#9632; Fast Browser WASM</span> &nbsp; <span class="warn">&#9632; JS Fallback</span></div>';
+
+  const hasScore = rows.some((r) => r.score != null);
+  const hasScalar = rows.some((r) => r.usScalar != null);
+  const head = `<tr><th>Size Preset</th><th>Math Type</th><th>Raw Size</th><th>Download (gz)</th><th>RAM Used</th><th>Connections</th><th>WASM (&micro;s)</th>${hasScalar ? '<th>Scalar (&micro;s)</th>' : ''}<th>JS (&micro;s)</th>${hasScore ? '<th>Matches script</th><th>Game Score</th>' : ''}</tr>`;
+  const body = rows.map((r) => `<tr>
+    <td class="mono">${esc(r.label)}</td>
+    <td><span class="badge ${r.quant === 'ternary' ? 'stage' : 'ok'}">${r.quant === 'ternary' ? 'Compact' : '8-bit'}</span></td>
+    <td class="mono">${fmtB(r.wireBytes)}</td>
+    <td class="mono">${fmtB(r.gzBytes)}</td>
+    <td class="mono">${fmtB(r.arenaBytes)}</td>
+    <td class="mono">${fmtNum(r.params)}</td>
+    <td class="mono pos">${r.usSimd ?? '-'}</td>
+    ${hasScalar ? `<td class="mono blue">${r.usScalar ?? '-'}</td>` : ''}
+    <td class="mono warn">${r.usJs ?? '-'}</td>
+    ${hasScore ? `<td class="mono">${r.valAcc != null ? r.valAcc + '%' : '-'}</td><td class="mono">${r.score ?? '-'}</td>` : ''}
+  </tr>`).join('');
+  document.getElementById('scaleTable').innerHTML = `<table><thead>${head}</thead><tbody>${body}</tbody></table>`;
+}
+
+function renderVecSpark(vec) {
+  if (!Array.isArray(vec) || !vec.length) return '-';
+  const tip = 'Visual fingerprint of the tiny style profile learned from your English description (green = lean toward trait, red = lean away)';
+  return `<span class="vec" title="${esc(tip)}">` + vec.slice(0, 8).map((v) => {
+    const h = Math.max(3, Math.round((Math.abs(v) / 127) * 16));
+    const col = v >= 0 ? '#5de0a6' : '#f06e6e';
+    return `<span style="height:${h}px;background:${col}"></span>`;
+  }).join('') + '</span>';
+}
+
+function renderAlignmentAndLeague() {
+  const ev = currentData.eval || {};
+  const comp = ev.comparison || [];
+  const staticRow = comp.find((c) => c.kind === 'static');
+  const baseRow = comp.find((c) => c.kind === 'base');
+  const chips = comp.filter((c) => c.kind === 'personality');
+
+  // Designer-friendly plain-English takeaways
+  const takeaways = [];
+  const gameKey = currentData.run?.game;
+  if (gameKey && GAME_STORIES[gameKey]) {
+    const st = GAME_STORIES[gameKey];
+    takeaways.push(`<div>&bull; <strong>What the game is:</strong> ${esc(st.whatGameIs)}</div>`);
+  }
+  if (staticRow && baseRow) {
+    const primaryKey = ['score', 'winRate'].find((k) => baseRow.metrics?.[k] != null && staticRow.metrics?.[k] != null);
+    if (primaryKey) {
+      const bv = baseRow.metrics[primaryKey];
+      const sv = staticRow.metrics[primaryKey];
+      const diff = bv - sv;
+      const sign = diff >= 0 ? '+' : '';
+      const verdict = diff >= 0.1 ? 'beats' : (diff <= -5 ? 'is behind' : 'is right next to');
+      takeaways.push(`<div>&bull; <strong>Learned Base Bot vs Hand-Written Script (${esc(humanMetricName(primaryKey))}):</strong> <code>${fmtNum(bv)}</code> vs <code>${fmtNum(sv)}</code> (<span class="${diff >= 0 ? 'pos' : 'warn'}">${sign}${diff.toFixed(2)}</span>) &mdash; the tiny <code>${fmtB(baseRow.gzBytes || baseRow.wireBytes)}</code> bot <strong>${verdict}</strong> the script.</div>`);
+    }
+  }
+  if (baseRow && chips.length) {
+    const mKeys = Object.keys(baseRow.metrics || {});
+    let anyDiff = false;
+    for (const c of chips) {
+      const shifts = [];
+      for (const k of mKeys) {
+        const d = (c.metrics?.[k] ?? 0) - (baseRow.metrics?.[k] ?? 0);
+        if (Math.abs(d) > 0.05) {
+          anyDiff = true;
+          shifts.push(`${esc(humanMetricName(k))} <span class="${d > 0 ? 'pos' : 'warn'}">${d > 0 ? '+' : ''}${d.toFixed(k === 'actionEntropy' || k === 'avgSlip' ? 2 : 1)}</span>`);
+        }
+      }
+      if (shifts.length) {
+        takeaways.push(`<div>&bull; <strong>${esc(c.label.replace('Chip: ', ''))} style</strong> (+${c.chipBytes ?? 96} B): ${shifts.join(' · ')}</div>`);
+      }
+    }
+    if (!anyDiff) {
+      takeaways.push(`<div class="warn">&bull; <strong>Heads-up:</strong> These style chips played identically to the base bot on this test. Go to <strong>Watch Training Step-by-Step → Tune Custom Style</strong> to push them further apart.</div>`);
+    }
+  }
+  document.getElementById('takeawayBody').innerHTML = takeaways.length ? takeaways.join('') : '<div class="sub">No comparison data yet.</div>';
+
+  if (!comp.length) {
+    document.getElementById('compTable').innerHTML = '<div class="sub">No bot comparison recorded for this game.</div>';
+  } else {
+    const mKeys = [...new Set(comp.flatMap((c) => Object.keys(c.metrics || {})))];
+    const head = `<tr><th>Bot Variant</th><th>Type</th><th>Extra Size</th>${mKeys.map((k) => `<th title="${esc(k)}">${esc(humanMetricName(k))}</th>`).join('')}<th title="Tiny visual fingerprint of the personality traits learned from the text prompt">Style Profile</th><th>Description / Notes</th></tr>`;
+    const body = comp.map((c) => {
+      const cost = c.kind === 'static' ? '0 B (code)' : (c.kind === 'personality' ? `+${c.chipBytes ?? 96} B` : fmtB(c.gzBytes || c.wireBytes));
+      return `<tr>
+        <td><strong>${esc(c.label.replace('Chip: ', 'Style: '))}</strong></td>
+        <td><span class="badge ${c.kind === 'personality' ? 'stage' : (c.kind === 'base' ? 'ok' : '')}">${esc(humanKindLabel(c.kind))}</span></td>
+        <td class="mono">${esc(cost)}</td>
+        ${mKeys.map((k) => {
+          const val = c.metrics?.[k];
+          let delta = '';
+          if (c.kind === 'personality' && baseRow?.metrics?.[k] != null && val != null) {
+            const d = val - baseRow.metrics[k];
+            if (Math.abs(d) > 0.05) delta = ` <span style="font-size:10px" class="${d > 0 ? 'pos' : 'warn'}">(${d > 0 ? '+' : ''}${d.toFixed(1)})</span>`;
+          }
+          return `<td class="mono">${fmtNum(val)}${delta}</td>`;
+        }).join('')}
+        <td>${renderVecSpark(c.embeddingI8)}</td>
+        <td class="sub" style="white-space:normal;max-width:260px">${esc(c.prompt || (c.humanAcc != null ? `Matches script: ${c.humanAcc}%` : ''))}</td>
+      </tr>`;
+    }).join('');
+    document.getElementById('compTable').innerHTML = `<table><thead>${head}</thead><tbody>${body}</tbody></table>`;
+  }
+
+  const league = ev.league;
+  if (league?.eloHistory?.length) {
+    document.getElementById('leagueCard').style.display = 'block';
+    const hist = league.eloHistory;
+    const allElo = hist.flatMap((h) => [h.contender, ...Object.values(h.pool || {})]);
+    const mn = Math.floor((Math.min(...allElo) - 15) / 10) * 10;
+    const mx = Math.ceil((Math.max(...allElo) + 15) / 10) * 10;
+    const W = 540, H = 225, pad = { l: 48, r: 18, t: 18, b: 30 };
+    const xAt = (i) => pad.l + (i / Math.max(1, hist.length - 1)) * (W - pad.l - pad.r);
+    const yAt = (v) => pad.t + (H - pad.t - pad.b) * (1 - (v - mn) / Math.max(1, mx - mn));
+
+    let eGrid = '';
+    for (let t = 0; t <= 4; t++) {
+      const f = t / 4;
+      const v = mn + f * (mx - mn);
+      const y = yAt(v).toFixed(1);
+      eGrid += `<line x1="${pad.l}" y1="${y}" x2="${W - pad.r}" y2="${y}" stroke="#243544" stroke-dasharray="${t === 0 ? '' : '3 3'}"/>`;
+      eGrid += `<text x="${pad.l - 7}" y="${Number(y) + 3.5}" text-anchor="end" fill="#889caf" font-size="9.5">${Math.round(v)}</text>`;
+    }
+    const rx = hist.map((h, i) => `<text x="${xAt(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" fill="#889caf" font-size="9.5">R${h.round}</text>`).join('');
+
+    const lineD = hist.map((h, i) => `${i ? 'L' : 'M'}${xAt(i).toFixed(1)} ${yAt(h.contender).toFixed(1)}`).join(' ');
+    const poolIds = Object.keys(hist[0].pool || {});
+    const oppLines = poolIds.map((id, oi) => {
+      const col = PALETTE[(oi + 1) % PALETTE.length];
+      const d = hist.map((h, i) => h.pool?.[id] != null ? `${i ? 'L' : 'M'}${xAt(i).toFixed(1)} ${yAt(h.pool[id]).toFixed(1)}` : '').filter(Boolean).join(' ');
+      return `<path d="${d}" fill="none" stroke="${col}" stroke-dasharray="4 3" stroke-width="1.5" opacity=".8"/>`;
+    }).join('');
+    const legend = `<span class="pos">&#9644; New Bot (${league.finalElo}, peak ${league.bestElo})</span> ` +
+      poolIds.map((id, oi) => `<span style="color:${PALETTE[(oi + 1) % PALETTE.length]}">&#9476; ${esc(id)}</span>`).join(' ');
+
+    document.getElementById('leagueChart').innerHTML = `
+      <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto">
+        ${eGrid}
+        ${rx}
+        <line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${H - pad.b}" stroke="#354b5e"/>
+        ${oppLines}
+        <path d="${lineD}" fill="none" stroke="#5de0a6" stroke-width="2.5"/>
+        <text x="${W / 2}" y="${H - 1}" text-anchor="middle" fill="#6b8194" font-size="9">Tournament Round</text>
+      </svg>
+      <div class="sub" style="margin-top:6px;display:flex;gap:10px;flex-wrap:wrap">${legend}</div>`;
+  } else {
+    document.getElementById('leagueCard').style.display = 'none';
+  }
+
+}
+
+async function launchJob() {
+  const game = document.getElementById('launchGame').value;
+  const prompt = document.getElementById('launchPrompt').value.trim();
+  const msg = document.getElementById('launchMsg');
+  msg.textContent = 'Starting...';
+  const res = await fetch('/api/launch', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ game, prompt: prompt || undefined }),
+  });
+  const data = await res.json();
+  if (!res.ok) { msg.textContent = data.error || 'Could not start'; return; }
+  msg.textContent = `Running ${game} quick test! Updating live...`;
+  setTimeout(refreshRuns, 1500);
+}
+
+function inspectRunFromGuide(runId, tab = 'align') {
+  const sel = document.getElementById('runSelect');
+  if (sel) sel.value = runId;
+  selectRun(runId);
+  openTab(tab);
+}
+
+function renderGuide() {
+  if (!overviewData) return;
+  const games = overviewData.games || [];
+
+  const sample = overviewData.sampleGrades;
+  const labels = {
+    cartpole: ['CartPole', 'steps', 'steps'],
+    tictactoe: ['Tic-tac-toe', 'perfectDraws', 'draws vs minimax'],
+    apex: ['Apex · Auto', 'laps', 'laps'],
+    'apex-preview': ['Apex · Bend preview', 'laps', 'laps'],
+    'apex-tuned': ['Apex · Fine-tuned', 'laps', 'laps'],
+  };
+  document.getElementById('sampleCaption').textContent =
+    'Bundled results on ' + sample.cpu + ' · Node ' + sample.node + ' · ' + sample.backend;
+  document.getElementById('sampleTable').innerHTML =
+    '<table><thead><tr><th>Example</th><th>Learned</th><th>Script</th><th>Metric</th><th>Off track</th><th>Model (gzip)</th><th>µs / decision</th><th>Grade</th></tr></thead><tbody>' +
+    sample.games.map((g) => {
+      const [label, key, unit] = labels[g.name];
+      const fmt = (row) => key === 'perfectDraws' ? (row[key] * 100).toFixed(1) + '%' : fmtNum(row[key]);
+      const off = g.metrics.offTrack;
+      return '<tr><td>' + label + '</td><td class="mono">' + fmt(g.metrics) + '</td><td class="mono">' +
+        fmt(g.baseline) + '</td><td>' + unit + '</td><td class="mono">' +
+        (off == null ? '—' : (off * 100).toFixed(1) + '%') + '</td><td class="mono">' +
+        g.gzBytes + ' B</td><td class="mono">' + g.decisionUs.toFixed(2) +
+        '</td><td>' + (g.passed ? '<span class="pos">Pass</span>' : '<span class="warn">Miss</span>') + '</td></tr>';
+    }).join('') + '</tbody></table>';
+
+  // Quick Scoreboard
+  document.getElementById('overviewGamesTable').innerHTML = games.length ? `
+    <table>
+      <thead><tr><th>Game</th><th>Bot Eyes</th><th>Download</th><th>Script</th><th>Learned Base</th><th>Best Style</th><th>Matches script</th><th>Training</th><th></th></tr></thead>
+      <tbody>${games.map((g) => `<tr>
+        <td><strong>${esc(g.gameLabel)}</strong></td>
+        <td>${esc(humanArchName(g.arch))}</td>
+        <td class="mono">${fmtB(g.gzBytes)}</td>
+        <td class="mono">${fmtNum(g.staticVal)} <span class="sub">${esc(humanMetricName(g.primaryMetric))}</span></td>
+        <td class="mono ${g.staticVal != null && g.baseVal >= g.staticVal ? 'pos' : 'warn'}">${fmtNum(g.baseVal)}</td>
+        <td class="mono pos">${g.bestChipLabel ? `${esc(g.bestChipLabel.replace('Chip: ', ''))}: ${fmtNum(g.bestChipVal)}` : '-'}</td>
+        <td class="mono">${g.humanAcc != null ? g.humanAcc + '%' : '-'}</td>
+        <td class="mono sub">${g.totalSteps} steps · ${(g.totalMs / 1000).toFixed(1)}s</td>
+        <td><button type="button" onclick="inspectRunFromGuide('${esc(g.runId)}', 'align')">See Details &rarr;</button></td>
+      </tr>`).join('')}</tbody>
+    </table>` : '<div class="sub">No game tests found yet.</div>';
+
+  // Same-Size Comparison across all games
+  const isoRows = overviewData.isoByte || [];
+  if (isoRows.length) {
+    const maxScore = Math.max(...isoRows.flatMap((r) => [r.int8?.score || 0, r.ternary?.score || 0]), 1);
+    document.getElementById('overviewIsoBars').innerHTML = isoRows.map((r) => {
+      const ip = Math.max(2, ((r.int8?.score || 0) / maxScore) * 100);
+      const tp = Math.max(2, ((r.ternary?.score || 0) / maxScore) * 100);
+      return `<div class="bar-row" style="grid-template-columns:235px 1fr 90px"><span class="mono">${esc(r.gameLabel)} &middot; ~${fmtB(r.targetBytes)} <span class="badge stage">${r.paramMultiplier}&times;</span></span><div>
+        <div class="track" style="height:6px;margin-bottom:2px"><div class="fill" style="width:${ip.toFixed(1)}%;background:#5de0a6"></div></div>
+        <div class="track" style="height:6px"><div class="fill" style="width:${tp.toFixed(1)}%;background:#b78cff"></div></div>
+      </div><span class="mono" style="text-align:right">${r.int8?.score ?? '-'}/${r.ternary?.score ?? '-'}</span></div>`;
+    }).join('') + barAxisRuler(maxScore, (v) => fmtNum(v) + ' pts') + '<div class="sub" style="margin-top:6px"><span class="pos">&#9632; Normal 8-bit Score</span> &nbsp; <span style="color:#b78cff">&#9632; Ternary score</span></div>';
+
+    document.getElementById('overviewIsoTable').innerHTML = `
+      <table>
+        <thead><tr><th>Game</th><th>Download Budget</th><th>Brain Connections (8-bit / Compact)</th><th>More Connections</th><th>Matches script</th><th>Game Score</th><th>Speed (WASM / JS)</th><th>Better Pick</th></tr></thead>
+        <tbody>${isoRows.map((r) => {
+          const iWin = (r.int8?.score ?? -Infinity) >= (r.ternary?.score ?? -Infinity);
+          return `<tr>
+            <td>${esc(r.gameLabel)}</td>
+            <td class="mono">~${fmtB(r.targetBytes)}</td>
+            <td class="mono">${fmtNum(r.int8?.params)} / <strong style="color:#b78cff">${fmtNum(r.ternary?.params)}</strong></td>
+            <td class="mono pos">${r.paramMultiplier}&times;</td>
+            <td class="mono">${r.int8?.valAcc ?? '-'}% / ${r.ternary?.valAcc ?? '-'}%</td>
+            <td class="mono">${r.int8?.score ?? '-'} / ${r.ternary?.score ?? '-'}</td>
+            <td class="mono"><span class="pos">${r.int8?.usSimd ?? '-'} / ${r.ternary?.usSimd ?? '-'}</span> &middot; <span class="warn">${r.int8?.usJs ?? '-'} / ${r.ternary?.usJs ?? '-'}</span> &micro;s</td>
+            <td><span class="badge ${iWin ? 'ok' : 'stage'}">${iWin ? '8-bit' : 'Compact'}</span></td>
+          </tr>`;
+        }).join('')}</tbody>
+      </table>`;
+  } else {
+    document.getElementById('overviewIsoBars').innerHTML = '<div class="sub">No same-size tests loaded yet.</div>';
+    document.getElementById('overviewIsoTable').innerHTML = '';
+  }
+
+  // Real connection-dial sweeps
+  const ds = overviewData.dialSweeps || {};
+  const otherParts = [];
+  if (ds.tactics?.searchK?.length) {
+    otherParts.push(`<div class="sub" style="margin:8px 0 4px"><strong>Grid-Tactics Think-Ahead Checks (1 vs 2 vs 3)</strong></div><table><thead><tr><th>Checks</th><th>Win Rate</th><th>Score</th><th>Moves Tested</th></tr></thead><tbody>${ds.tactics.searchK.map((r) => `<tr><td class="mono">${r.searchK}</td><td class="mono pos">${r.winRate}%</td><td class="mono">${r.score}</td><td class="mono">${r.forwardPasses}</td></tr>`).join('')}</tbody></table>`);
+  }
+  document.getElementById('sweepOthers').innerHTML = otherParts.length ? otherParts.join('') : '<div class="sub">Run a Grid Tactics quick test to compare lookahead settings.</div>';
+  renderSetupGenerator();
+}
+
+function renderSetupGenerator() {
+  const archKey = document.getElementById('genArchetype')?.value || 'sports';
+  const budget = document.getElementById('genBudget')?.value || '4';
+  const isUltra = archKey === 'ultra' || budget === '1.5';
+  const size = isUltra ? 'tiny' : (budget === '10' ? 'mid' : 'small');
+  const quant = (isUltra && archKey !== 'action') ? 'ternary' : 'i8';
+  const usePolar = archKey === 'sports' || archKey === 'action';
+  const useSet = archKey === 'tactics' || archKey === 'action';
+  const recK = archKey === 'tactics' || archKey === 'sports' ? 2 : 1;
+  const reactMs = archKey === 'sports' ? 65 : (archKey === 'action' ? 45 : 0);
+  const archName = usePolar && useSet ? 'Radar + Crowd' : (usePolar ? '360° Radar' : (useSet ? 'Crowd Reader' : 'Simple Numbers'));
+
+  const summary = document.getElementById('genRecSummary');
+  if (summary) {
+    summary.innerHTML = `Suggested pick: <strong class="pos">${size}</strong> · <strong class="pos">${quant === 'ternary' ? 'Compact Math' : 'Normal 8-bit'}</strong> · <strong>${archName}</strong> · ${recK} think-ahead check${recK === 1 ? '' : 's'} · ${reactMs} ms reaction delay · +128 B live memory`;
+  }
+  const code = document.getElementById('genCode');
+  if (code) {
+    code.textContent = `import { buildQuickModel, createAgent, compileWasm, MicroBot, packModel } from 'microbot';
+
+const spec = buildQuickModel({
+  name: 'my-${archKey}-bot',
+  inputDim: ${archKey === 'sports' ? 16 : 8},
+  outputDim: ${archKey === 'sports' ? 16 : (archKey === 'tactics' ? 7 : 5)},
+  size: '${size}',
+  quant: '${quant}',${usePolar ? '\n  polar: { rays: 12, channels: 4 },' : ''}${useSet ? '\n  entities: { maxItems: 8, dIn: 6 },' : ''}
+  fastHead: true, // +128 B live opponent memory
+});
+
+const { wasmModule } = await compileWasm(wasmSimdBytes, wasmScalarBytes);
+const model = MicroBot.load(packModel(spec), { wasmModule });
+
+const agent = createAgent({
+  model,
+  dials: {
+    searchK: ${recK},             // ${recK === 2 ? 'checks top 2 moves to prevent silly blunders' : 'instant 1-move reflex'}
+    temperature: ${archKey === 'tactics' ? '0.25' : '0.35'},        // higher = more playful variety
+    repeatPenalty: 0.35,      // stops spamming the exact same move
+    reactionMs: ${reactMs},           // human-like perception delay
+    adaptRate: 2,             // 0=off, 1=steady, 2=fast live learning
+    chip: null,               // or the name of a trained chip
+  },
+  adapter: { observe, propose, simulate, extractOutcome },
+});`;
+  }
+}
+
+const CAR_COLORS = ['#a8b8c8', '#f06e6e', '#5de0a6', '#4fd1c5', '#6fb2ff', '#f4c66a', '#ff8c42', '#b78cff'];
+const raceState = {
+  loaded: false,
+  report: null,
+  replays: [],
+  active: null,
+  playing: true,
+  speed: 1,
+  trails: true,
+  tickF: 0,
+  lastTs: 0,
+  selectedCar: -1,
+  rafId: null,
+  bounds: null,
+  lastBoardTick: -1,
+};
+
+async function ensureRaceViewerLoaded() {
+  if (raceState.loaded) { startRaceLoop(); return; }
+  try {
+    const chRes = await fetch('/api/championship');
+    if (!chRes.ok) {
+      document.getElementById('raceEmpty').style.display = 'block';
+      document.getElementById('raceStage').style.display = 'none';
+      document.getElementById('champSummaryWrap').style.display = 'none';
+      return;
+    }
+    const ch = await chRes.json();
+    const rpRes = await fetch('/api/runs/' + encodeURIComponent(ch.runId) + '/replays');
+    if (!rpRes.ok) {
+      document.getElementById('raceEmpty').style.display = 'block';
+      document.getElementById('raceStage').style.display = 'none';
+      return;
+    }
+    const rp = await rpRes.json();
+    raceState.report = ch.report;
+    raceState.replays = rp.replays || [];
+    raceState.loaded = true;
+    document.getElementById('raceEmpty').style.display = 'none';
+    document.getElementById('raceStage').style.display = 'grid';
+    document.getElementById('champSummaryWrap').style.display = 'grid';
+    renderChampTables();
+    onRacePickerChange();
+    const canvas = document.getElementById('raceCanvas');
+    canvas.onclick = handleRaceCanvasClick;
+    startRaceLoop();
+  } catch {
+    document.getElementById('raceEmpty').style.display = 'block';
+    document.getElementById('raceStage').style.display = 'none';
+  }
+}
+
+function onRacePickerChange() {
+  const cat = document.getElementById('raceCat').value;
+  const mapSel = document.getElementById('raceMap');
+  const options = raceState.replays.filter((r) => r.category === cat);
+  const prevMap = mapSel.value;
+  mapSel.innerHTML = options.map((r) => {
+    const def = raceState.report?.maps?.[r.mapType];
+    const tag = (def?.unseen || r.unseen) ? ' [UNSEEN]' : '';
+    return `<option value="${esc(r.mapType)}">${esc((def?.label || r.mapType) + tag)}</option>`;
+  }).join('');
+  if (options.some((r) => r.mapType === prevMap)) mapSel.value = prevMap;
+  const pick = options.find((r) => r.mapType === mapSel.value) || options[0];
+  if (pick) loadActiveReplay(pick);
+}
+
+function loadActiveReplay(rep) {
+  raceState.active = rep;
+  raceState.tickF = 0;
+  raceState.selectedCar = -1;
+  raceState.lastBoardTick = -1;
+  raceState.playing = true;
+  document.getElementById('racePlayBtn').textContent = 'Pause';
+  const scrub = document.getElementById('raceScrub');
+  scrub.max = Math.max(1, (rep.frames?.length || 1) - 1);
+  scrub.value = 0;
+  // Precompute world bounding box for crisp auto-fit
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  const hw = (rep.track?.halfWidth || 6) + 9;
+  for (const [x, y] of (rep.track?.pts || [])) {
+    if (x - hw < minX) minX = x - hw;
+    if (x + hw > maxX) maxX = x + hw;
+    if (y - hw < minY) minY = y - hw;
+    if (y + hw > maxY) maxY = y + hw;
+  }
+  raceState.bounds = { minX, maxX, minY, maxY };
+  renderRaceFrame(0);
+}
+
+function toggleRacePlay() {
+  raceState.playing = !raceState.playing;
+  document.getElementById('racePlayBtn').textContent = raceState.playing ? 'Pause' : 'Play';
+  raceState.lastTs = performance.now();
+}
+
+function restartRace() {
+  raceState.tickF = 0;
+  raceState.playing = true;
+  document.getElementById('racePlayBtn').textContent = 'Pause';
+  raceState.lastBoardTick = -1;
+}
+
+function scrubRace(v) {
+  raceState.tickF = Number(v) || 0;
+  raceState.lastBoardTick = -1;
+  renderRaceFrame(raceState.tickF);
+}
+
+function carColor(car, idx) {
+  return car?.color || CAR_COLORS[idx % CAR_COLORS.length];
+}
+
+function getRaceTransform(canvas) {
+  const b = raceState.bounds || { minX: -75, maxX: 75, minY: -50, maxY: 50 };
+  const w = b.maxX - b.minX;
+  const h = b.maxY - b.minY;
+  const pad = 22;
+  const s = Math.min((canvas.width - pad * 2) / w, (canvas.height - pad * 2) / h);
+  const ox = (canvas.width - w * s) * 0.5 - b.minX * s;
+  const oy = (canvas.height - h * s) * 0.5 - b.minY * s;
+  return { s, tx: (x) => x * s + ox, ty: (y) => y * s + oy };
+}
+
+function handleRaceCanvasClick(ev) {
+  const rep = raceState.active;
+  if (!rep) return;
+  const canvas = ev.currentTarget;
+  const rect = canvas.getBoundingClientRect();
+  const cx = (ev.clientX - rect.left) * (canvas.width / rect.width);
+  const cy = (ev.clientY - rect.top) * (canvas.height / rect.height);
+  const tf = getRaceTransform(canvas);
+  const frame = rep.frames[Math.min(rep.frames.length - 1, Math.floor(raceState.tickF))] || [];
+  let best = -1, bestD = 26;
+  frame.forEach((f, i) => {
+    const d = Math.hypot(tf.tx(f[0]) - cx, tf.ty(f[1]) - cy);
+    if (d < bestD) { bestD = d; best = i; }
+  });
+  raceState.selectedCar = best === raceState.selectedCar ? -1 : best;
+  raceState.lastBoardTick = -1;
+}
+
+function renderRaceFrame(tickF) {
+  const rep = raceState.active;
+  const canvas = document.getElementById('raceCanvas');
+  if (!rep || !canvas || !rep.frames?.length) return;
+  const ctx = canvas.getContext('2d');
+  const nF = rep.frames.length;
+  const i0 = Math.max(0, Math.min(nF - 1, Math.floor(tickF)));
+  const i1 = Math.min(nF - 1, i0 + 1);
+  const alpha = tickF - i0;
+  const tf = getRaceTransform(canvas);
+  const pts = rep.track.pts;
+  const hwPx = rep.track.halfWidth * tf.s;
+
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Subtle background grid
+  ctx.fillStyle = '#0a1015';
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+  ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+  ctx.lineWidth = 1;
+  for (let gx = 0; gx < canvas.width; gx += 48) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, canvas.height); ctx.stroke(); }
+  for (let gy = 0; gy < canvas.height; gy += 48) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(canvas.width, gy); ctx.stroke(); }
+
+  const drawClosedPath = () => {
+    ctx.beginPath();
+    pts.forEach((p, idx) => {
+      const x = tf.tx(p[0]), y = tf.ty(p[1]);
+      if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.closePath();
+  };
+
+  // Outer barrier wall + gravel runoff
+  const runoffPx = (rep.track.runoff || 0) * tf.s;
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+  if (runoffPx > 0) {
+    drawClosedPath();
+    ctx.strokeStyle = '#404c59';
+    ctx.lineWidth = (hwPx + runoffPx) * 2 + 5;
+    ctx.stroke();
+    drawClosedPath();
+    ctx.strokeStyle = '#1f2326';
+    ctx.lineWidth = (hwPx + runoffPx) * 2;
+    ctx.stroke();
+  }
+  // Painted red/white apex curbs
+  drawClosedPath();
+  ctx.strokeStyle = '#c84a4a';
+  ctx.lineWidth = hwPx * 2 + 7;
+  ctx.stroke();
+  ctx.save();
+  ctx.setLineDash([12, 12]);
+  drawClosedPath();
+  ctx.strokeStyle = '#e5ebf0';
+  ctx.lineWidth = hwPx * 2 + 7;
+  ctx.stroke();
+  ctx.restore();
+
+  // Track asphalt
+  drawClosedPath();
+  ctx.strokeStyle = '#1a242e';
+  ctx.lineWidth = hwPx * 2;
+  ctx.stroke();
+
+  // Special surface overlays (boost=1 gold, ice=2 cyan, grip=3 emerald)
+  for (let k = 0; k < pts.length; k++) {
+    const surf = pts[k][2];
+    if (!surf) continue;
+    const nxt = pts[(k + 1) % pts.length];
+    ctx.beginPath();
+    ctx.moveTo(tf.tx(pts[k][0]), tf.ty(pts[k][1]));
+    ctx.lineTo(tf.tx(nxt[0]), tf.ty(nxt[1]));
+    ctx.strokeStyle = surf === 1 ? 'rgba(244,198,106,0.58)' : (surf === 2 ? 'rgba(88,213,247,0.45)' : 'rgba(93,224,166,0.42)');
+    ctx.lineWidth = hwPx * 1.75;
+    ctx.stroke();
+  }
+
+  // Centerline dashed guide
+  ctx.save();
+  ctx.setLineDash([8, 10]);
+  drawClosedPath();
+  ctx.strokeStyle = 'rgba(255,255,255,0.12)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+  ctx.restore();
+
+  // Start / Finish line
+  const p0 = pts[0], p1 = pts[1];
+  const ang0 = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]) + Math.PI * 0.5;
+  ctx.save();
+  ctx.translate(tf.tx(p0[0]), tf.ty(p0[1]));
+  ctx.rotate(ang0);
+  const segs = 8, segW = (hwPx * 2) / segs;
+  for (let s = 0; s < segs; s++) {
+    ctx.fillStyle = s % 2 === 0 ? '#eef2f5' : '#11161b';
+    ctx.fillRect(-hwPx + s * segW, -4, segW, 4);
+    ctx.fillStyle = s % 2 === 1 ? '#eef2f5' : '#11161b';
+    ctx.fillRect(-hwPx + s * segW, 0, segW, 4);
+  }
+  ctx.restore();
+
+  // Animated event pulse rings (last 18 ticks)
+  for (const ev of (rep.events || [])) {
+    const age = tickF - ev.t;
+    if (age < 0 || age > 18) continue;
+    const frac = age / 18;
+    const ex = tf.tx(ev.x), ey = tf.ty(ev.y);
+    const col = ev.type === 'overtake' ? '#5de0a6' : (ev.type === 'crash' ? '#f06e6e' : '#ff8c42');
+    ctx.beginPath();
+    ctx.arc(ex, ey, 7 + frac * 22, 0, Math.PI * 2);
+    ctx.strokeStyle = col;
+    ctx.globalAlpha = 1 - frac;
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    if (age < 12) {
+      ctx.fillStyle = col;
+      ctx.font = 'bold 10px system-ui,sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(ev.type === 'overtake' ? 'PASS!' : (ev.type === 'crash' ? 'CRASH' : 'BLOCK'), ex, ey - 10 - frac * 10);
+    }
+    ctx.globalAlpha = 1;
+  }
+
+  // Fading racing trails + dark tire skid marks when drifting
+  const f0 = rep.frames[i0], f1 = rep.frames[i1];
+  {
+    const skidStart = Math.max(0, i0 - 55);
+    ctx.fillStyle = 'rgba(0,0,0,0.42)';
+    for (let t = skidStart; t < i0; t++) {
+      const fr = rep.frames[t];
+      for (let ci = 0; ci < rep.cars.length; ci++) {
+        if (Math.abs(fr[ci][4]) > 2.2) {
+          ctx.fillRect(tf.tx(fr[ci][0]) - 2, tf.ty(fr[ci][1]) - 2, 3.5, 3.5);
+        }
+      }
+    }
+  }
+  if (raceState.trails) {
+    const trailLen = 16;
+    for (let ci = 0; ci < rep.cars.length; ci++) {
+      const col = carColor(rep.cars[ci], ci);
+      const dimmed = raceState.selectedCar >= 0 && raceState.selectedCar !== ci;
+      ctx.beginPath();
+      const start = Math.max(0, i0 - trailLen);
+      for (let t = start; t <= i0; t++) {
+        const pt = rep.frames[t][ci];
+        const x = tf.tx(pt[0]), y = tf.ty(pt[1]);
+        if (t === start) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = col;
+      ctx.globalAlpha = dimmed ? 0.12 : 0.42;
+      ctx.lineWidth = raceState.selectedCar === ci ? 3.5 : 2;
+      ctx.stroke();
+      ctx.globalAlpha = 1;
+    }
+  }
+
+  // Draw cars smoothly interpolated
+  const lerpAngle = (a, b, t) => {
+    let d = b - a;
+    while (d > Math.PI) d -= Math.PI * 2;
+    while (d < -Math.PI) d += Math.PI * 2;
+    return a + d * t;
+  };
+  for (let ci = 0; ci < rep.cars.length; ci++) {
+    const a = f0[ci], b = f1[ci];
+    const x = tf.tx(a[0] + (b[0] - a[0]) * alpha);
+    const y = tf.ty(a[1] + (b[1] - a[1]) * alpha);
+    const h = lerpAngle(a[2], b[2], alpha);
+    const speed = a[3];
+    const slip = a[4];
+    const offTrack = a[6] === 1;
+    const braking = a[8] === 1;
+    const nitroOn = a[9] === 1;
+    const drafting = a[10] === 1;
+    const col = carColor(rep.cars[ci], ci);
+    const isSel = raceState.selectedCar === ci;
+    const dimmed = raceState.selectedCar >= 0 && !isSel;
+
+    ctx.save();
+    ctx.globalAlpha = dimmed ? 0.35 : 1;
+
+    // Drift smoke puff
+    if (Math.abs(slip) > 2.4) {
+      ctx.fillStyle = 'rgba(225,238,248,0.38)';
+      ctx.beginPath();
+      ctx.arc(x - Math.cos(h) * 11, y - Math.sin(h) * 11, 4.5 + Math.min(5, Math.abs(slip) * 0.6), 0, Math.PI * 2);
+      ctx.fill();
+    }
+
+    ctx.translate(x, y);
+    ctx.rotate(h);
+    if (isSel) {
+      ctx.beginPath();
+      ctx.arc(0, 0, 15, 0, Math.PI * 2);
+      ctx.strokeStyle = '#ffffff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    }
+    // Slipstream draft arc ahead of nose
+    if (drafting) {
+      ctx.strokeStyle = 'rgba(111,178,255,0.65)';
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.arc(9, 0, 6.5, -0.75, 0.75);
+      ctx.stroke();
+    }
+    // Nitro blue/gold exhaust flame
+    if (nitroOn || (!speed > 20)) {
+      ctx.fillStyle = nitroOn ? '#6fb2ff' : 'rgba(244,198,106,0.45)';
+      ctx.beginPath();
+      ctx.moveTo(-8, -3.8); ctx.lineTo(nitroOn ? -21 : -16, 0); ctx.lineTo(-8, 3.8); ctx.closePath(); ctx.fill();
+      if (nitroOn) {
+        ctx.fillStyle = '#fff3c4';
+        ctx.beginPath();
+        ctx.moveTo(-8, -1.8); ctx.lineTo(-14, 0); ctx.lineTo(-8, 1.8); ctx.closePath(); ctx.fill();
+      }
+    }
+
+    // Car body polygon
+    ctx.fillStyle = col;
+    ctx.strokeStyle = offTrack ? '#f06e6e' : '#0a1015';
+    ctx.lineWidth = offTrack ? 2 : 1.2;
+    ctx.beginPath();
+    ctx.moveTo(10, 0);
+    ctx.lineTo(5, -5.2);
+    ctx.lineTo(-8.5, -5.2);
+    ctx.lineTo(-9.5, 0);
+    ctx.lineTo(-8.5, 5.2);
+    ctx.lineTo(5, 5.2);
+    ctx.closePath();
+    ctx.fill();
+    ctx.stroke();
+    // Red brake lights when braking!
+    if (braking) {
+      ctx.fillStyle = '#ff3b3b';
+      ctx.fillRect(-10.2, -4.4, 2.2, 2.5);
+      ctx.fillRect(-10.2, 1.9, 2.2, 2.5);
+    }
+    // Windshield
+    ctx.fillStyle = 'rgba(11,16,20,0.65)';
+    ctx.fillRect(0.5, -3.1, 4.2, 6.2);
+    ctx.restore();
+
+    // Short floating tag
+    if (!dimmed) {
+      const short = rep.cars[ci].name.replace('Foundation Base', 'Found').replace('Found: ', '').replace('Classic ', '');
+      ctx.fillStyle = 'rgba(10,16,21,0.72)';
+      ctx.font = 'bold 9.5px system-ui,sans-serif';
+      const tw = ctx.measureText(short).width + 6;
+      ctx.fillRect(x - tw * 0.5, y - 20, tw, 12);
+      ctx.fillStyle = col;
+      ctx.textAlign = 'center';
+      ctx.fillText(short, x, y - 11);
+    }
+  }
+
+  // HUD clock + scrubber
+  const sec = (tickF * rep.dt).toFixed(1);
+  const tot = ((nF - 1) * rep.dt).toFixed(1);
+  document.getElementById('raceTimeLabel').textContent = `${sec}s / ${tot}s`;
+  document.getElementById('raceScrub').value = String(i0);
+
+  if (i0 !== raceState.lastBoardTick) {
+    raceState.lastBoardTick = i0;
+    const live = rep.cars.map((car, idx) => ({ idx, car, f: f0[idx] })).sort((u, v) => u.f[7] - v.f[7]);
+    document.getElementById('raceLiveBoard').innerHTML = live.map((item) => {
+      const sel = raceState.selectedCar === item.idx;
+      return `<div onclick="raceState.selectedCar=${sel ? -1 : item.idx};raceState.lastBoardTick=-1" style="display:flex;align-items:center;gap:6px;padding:4px 7px;border-radius:7px;cursor:pointer;background:${sel ? 'rgba(93,224,166,.14)' : 'rgba(255,255,255,.03)'};border:1px solid ${sel ? 'rgba(93,224,166,.5)' : 'transparent'}">
+        <span class="mono" style="width:20px;font-weight:700;color:${item.f[7] === 1 ? '#f4c66a' : 'var(--dim)'}">P${item.f[7]}</span>
+        <span style="width:9px;height:9px;border-radius:50%;background:${carColor(item.car, item.idx)};flex:none"></span>
+        <span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px"><strong>${esc(item.car.name)}</strong>${item.f[9] ? ' <span style="color:#6fb2ff;font-size:9.5px">N2O</span>' : ''}${item.f[8] ? ' <span style="color:#f06e6e;font-size:9.5px">BRK</span>' : ''}${item.f[10] ? ' <span style="color:#f4c66a;font-size:9.5px">DRF</span>' : ''}</span>
+        <span class="mono sub" style="font-size:11px">${item.f[5].toFixed(2)}L</span>
+        <span class="mono ${item.f[6] ? 'neg' : 'pos'}" style="width:38px;text-align:right;font-size:11px">${item.f[3].toFixed(0)}m/s</span>
+      </div>`;
+    }).join('');
+
+    const recentEv = (rep.events || []).filter((e) => e.t <= i0).slice(-8).reverse();
+    document.getElementById('raceEventFeed').innerHTML = recentEv.length
+      ? recentEv.map((e) => {
+        const badge = e.type === 'overtake' ? 'ok' : (e.type === 'crash' ? 'rej' : 'warn');
+        const txt = e.type === 'overtake' ? `${e.actor} passed ${e.target}` : (e.type === 'crash' ? `${e.actor} hit wall` : `${e.actor} blocked ${e.target}`);
+        return `<div style="display:flex;gap:6px;align-items:center"><span class="mono sub">${(e.t * rep.dt).toFixed(1)}s</span><span class="badge ${badge}">${e.type.toUpperCase()}</span><span style="color:var(--soft)">${esc(txt)}</span></div>`;
+      }).join('')
+      : '<div class="sub">Racing cleanly — waiting for passes or blocks...</div>';
+  }
+}
+
+function startRaceLoop() {
+  if (raceState.rafId) return;
+  raceState.lastTs = performance.now();
+  const tick = (ts) => {
+    const dt = Math.min(0.1, (ts - raceState.lastTs) / 1000);
+    raceState.lastTs = ts;
+    const isRaceTab = document.getElementById('pane-race').classList.contains('active');
+    if (isRaceTab && raceState.active?.frames?.length) {
+      if (raceState.playing) {
+        raceState.tickF += (dt / raceState.active.dt) * raceState.speed;
+        if (raceState.tickF >= raceState.active.frames.length - 1) raceState.tickF = 0;
+      }
+      renderRaceFrame(raceState.tickF);
+    }
+    raceState.rafId = requestAnimationFrame(tick);
+  };
+  raceState.rafId = requestAnimationFrame(tick);
+}
+
+function renderChampTable(elId, rows) {
+  document.getElementById(elId).innerHTML = `<table>
+    <thead><tr><th>#</th><th>Racer</th><th>Type</th><th>Download</th><th>Avg Pos</th><th>Win %</th><th>Podium %</th><th>Avg Laps</th><th>Best Lap</th><th>Speed</th><th>Passes</th><th>Blocks+</th><th>Wall %</th><th>Gravel %</th><th>Drift°</th></tr></thead>
+    <tbody>${rows.map((r, i) => `<tr>
+      <td class="mono">${i + 1}</td>
+      <td><strong>${esc(r.name)}</strong></td>
+      <td><span class="badge ${r.kind === 'chip' ? 'stage' : (r.kind === 'script' ? '' : 'ok')}">${esc(r.kind)}</span></td>
+      <td class="mono">${esc(r.cost)}</td>
+      <td class="mono pos"><strong>${r.avgPos.toFixed(2)}</strong></td>
+      <td class="mono">${r.winPct.toFixed(1)}%</td>
+      <td class="mono">${r.podiumPct.toFixed(1)}%</td>
+      <td class="mono">${r.avgLaps.toFixed(2)}</td>
+      <td class="mono">${r.bestLapSec != null ? r.bestLapSec.toFixed(1) + 's' : 'DNF'}</td>
+      <td class="mono">${(r.avgSpeed ?? 0).toFixed(1)}</td>
+      <td class="mono pos">${r.overtakes.toFixed(1)}</td>
+      <td class="mono warn">${r.blocksMade.toFixed(1)}</td>
+      <td class="mono sub">${(r.wallPct ?? 0).toFixed(2)}%</td>
+      <td class="mono">${(r.gravelPct ?? 0).toFixed(1)}%</td>
+      <td class="mono">${(r.peakDriftDeg ?? 0).toFixed(0)}°</td>
+    </tr>`).join('')}</tbody>
+  </table>`;
+}
+
+function renderChampTables() {
+  const rep = raceState.report;
+  if (!rep) return;
+  const nMaps = Object.keys(rep.maps || {}).length;
+  const c1Title = document.getElementById('champ1Title');
+  const c2Title = document.getElementById('champ2Title');
+  if (c1Title) c1Title.textContent = `Overall 8-Car Championship (${rep.champ1.totalRaces} Races Across ${nMaps} Maps)`;
+  if (c2Title) c2Title.textContent = `Personality & Blocking Showdown (${rep.champ2.totalRaces} Races Across ${nMaps} Maps)`;
+  renderChampTable('champ1Table', rep.champ1.overall);
+  renderChampTable('champ2Table', rep.champ2.overall);
+  document.getElementById('champMapCards').innerHTML = Object.entries(rep.champ1.byMap).map(([m, rows]) => {
+    const def = rep.maps?.[m] || {};
+    const badge = def.unseen ? ' <span class="badge warn" style="font-size:9.5px;vertical-align:middle">UNSEEN</span>' : '';
+    return `
+    <div class="mini">
+      <div style="font-weight:700;margin-bottom:4px">${esc(def.label || m)}${badge}</div>
+      <div class="sub" style="margin-bottom:6px">${esc(def.desc || '')}</div>
+      <div style="font-size:12px">1st: <strong class="pos">${esc(rows[0].name)}</strong> <span class="mono">(${rows[0].winPct}% win, pos ${rows[0].avgPos})</span></div>
+      <div style="font-size:12px;color:var(--soft)">2nd: ${esc(rows[1].name)} <span class="mono">(${rows[1].avgPos})</span></div>
+      <div style="font-size:11.5px;color:var(--dim);margin-top:4px">Most blocks: ${esc([...rows].sort((a, b) => b.blocksMade - a.blocksMade)[0].name)}</div>
+    </div>
+  `;
+  }).join('');
+}
+
+refreshRuns();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[
+  {
+    "name": "counts",
+    "path": "counts",
+    "type": "vector",
+    "length": 6,
+    "scale": 4
+  }
+]

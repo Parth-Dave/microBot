@@ -1,0 +1,56 @@
+{
+  "backend": "wasm-simd",
+  "firstSeed": 1300000,
+  "matches": 80,
+  "bytes": 671,
+  "gzip": 569,
+  "results": [
+    {
+      "amount": 0,
+      "target": 100,
+      "pacePct": 100,
+      "meanAbsoluteErrorPP": 0,
+      "offTrackPct": 0,
+      "hits": 0
+    },
+    {
+      "amount": 0.25,
+      "target": 95,
+      "pacePct": 96.0979,
+      "meanAbsoluteErrorPP": 1.1006,
+      "offTrackPct": 0,
+      "hits": 0
+    },
+    {
+      "amount": 0.5,
+      "target": 90,
+      "pacePct": 91.4098,
+      "meanAbsoluteErrorPP": 1.5438,
+      "offTrackPct": 0,
+      "hits": 0
+    },
+    {
+      "amount": 0.75,
+      "target": 85,
+      "pacePct": 85.551,
+      "meanAbsoluteErrorPP": 2.475,
+      "offTrackPct": 0,
+      "hits": 0
+    },
+    {
+      "amount": 1,
+      "target": 80,
+      "pacePct": 78.1705,
+      "meanAbsoluteErrorPP": 2.6982,
+      "offTrackPct": 0,
+      "hits": 0
+    }
+  ],
+  "throttle": {
+    "limit": 0.475,
+    "pacePct": 79.592,
+    "meanAbsoluteErrorPP": 2.7941,
+    "offTrackPct": 0,
+    "hits": 0
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "backend": "wasm-simd",
+  "firstSeed": 2200000,
+  "matches": 256,
+  "trainingRows": 1080,
+  "validationRows": 360,
+  "results": {
+    "teacher": {
+      "reward": 361.6625,
+      "orbs": 18.3477,
+      "hits": 0.0156,
+      "ticks": 90,
+      "runs": [
+        {
+          "reward": 361.6625
+        }
+      ],
+      "vsFlat": {
+        "delta": 35.0423,
+        "interval95": [
+          27.1299,
+          42.9546
+        ]
+      }
+    },
+    "pooled": {
+      "reward": -50.3916,
+      "orbs": 0.3893,
+      "hits": 2.9974,
+      "ticks": 28.8138,
+      "runs": [
+        {
+          "seed": 42,
+          "bytes": 412,
+          "gzip": 389,
+          "reward": -49.042
+        },
+        {
+          "seed": 43,
+          "bytes": 412,
+          "gzip": 390,
+          "reward": -52.7799
+        },
+        {
+          "seed": 44,
+          "bytes": 412,
+          "gzip": 396,
+          "reward": -49.3529
+        }
+      ],
+      "vsFlat": {
+        "delta": -377.0118,
+        "interval95": [
+          -386.6783,
+          -367.3454
+        ]
+      }
+    },
+    "flat": {
+      "reward": 326.6202,
+      "orbs": 18.5716,
+      "hits": 1.6497,
+      "ticks": 84.5456,
+      "runs": [
+        {
+          "seed": 42,
+          "bytes": 943,
+          "gzip": 858,
+          "reward": 326.1752
+        },
+        {
+          "seed": 43,
+          "bytes": 943,
+          "gzip": 858,
+          "reward": 325.8955
+        },
+        {
+          "seed": 44,
+          "bytes": 943,
+          "gzip": 868,
+          "reward": 327.79
+        }
+      ],
+      "vsFlat": {
+        "delta": 0,
+        "interval95": [
+          0,
+          0
+        ]
+      }
+    },
+    "ternary": {
+      "reward": 290.5921,
+      "orbs": 17.1185,
+      "hits": 2.0352,
+      "ticks": 79.4557,
+      "runs": [
+        {
+          "seed": 42,
+          "bytes": 544,
+          "gzip": 456,
+          "reward": 295.226
+        },
+        {
+          "seed": 43,
+          "bytes": 544,
+          "gzip": 454,
+          "reward": 277.0832
+        },
+        {
+          "seed": 44,
+          "bytes": 544,
+          "gzip": 453,
+          "reward": 299.467
+        }
+      ],
+      "vsFlat": {
+        "delta": -36.0282,
+        "interval95": [
+          -44.0493,
+          -28.0071
+        ]
+      }
+    },
+    "directional": {
+      "reward": 366.2367,
+      "orbs": 18.9596,
+      "hits": 0.2969,
+      "ticks": 89.8997,
+      "runs": [
+        {
+          "seed": 42,
+          "bytes": 297,
+          "gzip": 288,
+          "reward": 369.3398
+        },
+        {
+          "seed": 43,
+          "bytes": 297,
+          "gzip": 282,
+          "reward": 369.1023
+        },
+        {
+          "seed": 44,
+          "bytes": 297,
+          "gzip": 288,
+          "reward": 360.2678
+        }
+      ],
+      "vsFlat": {
+        "delta": 39.6164,
+        "interval95": [
+          32.335,
+          46.8978
+        ]
+      }
+    }
+  }
+}

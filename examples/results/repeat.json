@@ -1,0 +1,164 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "node": "v22.18.0",
+  "backend": "wasm-simd",
+  "batches": 9,
+  "iterations": 4096,
+  "kernel": {
+    "simdBytes": 15120,
+    "simdGz": 5401,
+    "scalarBytes": 9485,
+    "scalarGz": 3321
+  },
+  "quick": false,
+  "games": [
+    {
+      "name": "cartpole",
+      "passed": true,
+      "trials": 100,
+      "firstSeed": 800000,
+      "metrics": {
+        "steps": 500,
+        "fullRuns": 1
+      },
+      "reference": "Angle + angular velocity",
+      "baseline": {
+        "steps": 500,
+        "fullRuns": 1
+      },
+      "winner": "micro-i8",
+      "rawBytes": 491,
+      "gzBytes": 374,
+      "maxGzBytes": 1024,
+      "checkedPasses": 50000,
+      "backends": [
+        "wasm-simd",
+        "js",
+        "wasm-scalar"
+      ],
+      "forwardUs": 0.105,
+      "decisionUs": 0.498,
+      "score": 500
+    },
+    {
+      "name": "tictactoe",
+      "passed": true,
+      "trials": 128,
+      "firstSeed": 800000,
+      "metrics": {
+        "points": 0.7060546875,
+        "perfectDraws": 0.93359375,
+        "randomWins": 0.90234375
+      },
+      "reference": "Minimax",
+      "baseline": {
+        "points": 0.72265625,
+        "perfectDraws": 1,
+        "randomWins": 0.890625
+      },
+      "winner": "micro-i8",
+      "rawBytes": 498,
+      "gzBytes": 381,
+      "maxGzBytes": 1024,
+      "checkedPasses": 10868,
+      "backends": [
+        "wasm-simd",
+        "js",
+        "wasm-scalar"
+      ],
+      "forwardUs": 0.13,
+      "decisionUs": 2.371,
+      "score": 0.7061
+    },
+    {
+      "name": "apex",
+      "passed": false,
+      "trials": 40,
+      "firstSeed": 800000,
+      "metrics": {
+        "laps": 1.4190625000000003,
+        "offTrack": 0.16366666666666663,
+        "hits": 1.5
+      },
+      "reference": "Apex Pro",
+      "baseline": {
+        "laps": 1.4096874999999998,
+        "offTrack": 0,
+        "hits": 0
+      },
+      "winner": "compact-i8",
+      "rawBytes": 621,
+      "gzBytes": 500,
+      "maxGzBytes": 1024,
+      "checkedPasses": 24000,
+      "backends": [
+        "wasm-simd",
+        "js",
+        "wasm-scalar"
+      ],
+      "forwardUs": 0.15,
+      "decisionUs": 1.227,
+      "score": 1.0945
+    },
+    {
+      "name": "apex-preview",
+      "passed": false,
+      "trials": 40,
+      "firstSeed": 800000,
+      "metrics": {
+        "laps": 1.4576562499999997,
+        "offTrack": 0.11287499999999999,
+        "hits": 1.1
+      },
+      "reference": "Apex Pro",
+      "baseline": {
+        "laps": 1.4096874999999998,
+        "offTrack": 0,
+        "hits": 0
+      },
+      "winner": "compact-i8",
+      "rawBytes": 629,
+      "gzBytes": 507,
+      "maxGzBytes": 1024,
+      "checkedPasses": 24000,
+      "backends": [
+        "wasm-simd",
+        "js",
+        "wasm-scalar"
+      ],
+      "forwardUs": 0.175,
+      "decisionUs": 1.36,
+      "score": 1.2286
+    },
+    {
+      "name": "apex-tuned",
+      "passed": true,
+      "trials": 40,
+      "firstSeed": 800000,
+      "metrics": {
+        "laps": 1.4017187499999997,
+        "offTrack": 0,
+        "hits": 0
+      },
+      "reference": "Apex Pro",
+      "baseline": {
+        "laps": 1.4096874999999998,
+        "offTrack": 0,
+        "hits": 0
+      },
+      "winner": "compact-i8",
+      "rawBytes": 627,
+      "gzBytes": 521,
+      "maxGzBytes": 1024,
+      "checkedPasses": 24000,
+      "backends": [
+        "wasm-simd",
+        "js",
+        "wasm-scalar"
+      ],
+      "forwardUs": 0.186,
+      "decisionUs": 1.38,
+      "score": 1.4017
+    }
+  ]
+}

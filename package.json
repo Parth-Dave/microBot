@@ -1,0 +1,78 @@
+{
+  "name": "microbot",
+  "version": "0.1.0",
+  "description": "Small neural network bots for games. Train on your simulator and run on the CPU with WebAssembly SIMD, scalar WebAssembly or JavaScript.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Parth-Dave/microBot.git"
+  },
+  "homepage": "https://github.com/Parth-Dave/microBot#readme",
+  "bugs": {
+    "url": "https://github.com/Parth-Dave/microBot/issues"
+  },
+  "keywords": [
+    "game-ai",
+    "wasm",
+    "simd",
+    "neural-network",
+    "int8",
+    "ternary",
+    "film",
+    "automl",
+    "reinforcement-learning",
+    "deterministic"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "exports": {
+    ".": "./src/index.js",
+    "./runtime": "./src/runtime.js",
+    "./pack": "./src/pack.js",
+    "./graph": "./src/graph.js",
+    "./js-kernel": "./src/js-kernel.js",
+    "./agent": "./src/agent.js",
+    "./loader": "./src/loader.js",
+    "./telemetry": "./src/telemetry.js",
+    "./train": "./src/train-es.js",
+    "./train-bc": "./src/train-bc.js",
+    "./train-rl": "./src/train-rl.js",
+    "./text-align": "./src/text-align.js",
+    "./perception": "./src/perception.js",
+    "./schema": "./src/schema.js",
+    "./checks": "./src/checks.js",
+    "./model-port": "./src/model-port.js",
+    "./pipeline": "./src/pipeline.js",
+    "./style-space": "./src/style-space.js",
+    "./auto": "./src/auto.js",
+    "./fast-predictor": "./src/fast-predictor.js",
+    "./studio": "./studio/server.mjs",
+    "./dist/*": "./dist/*"
+  },
+  "files": [
+    "src/",
+    "dist/",
+    "wasm/",
+    "studio/",
+    "docs/",
+    "LICENSE",
+    "README.md",
+    "examples/",
+    "scripts/export_pytorch.py"
+  ],
+  "scripts": {
+    "build:wasm": "node wasm/build.mjs",
+    "test": "node --test \"tests/*.test.js\"",
+    "studio": "node studio/server.mjs",
+    "demo:pipeline": "node examples/pipeline-demo.mjs",
+    "demo:auto": "node examples/auto-demo.mjs",
+    "demo:components": "node examples/components.mjs",
+    "experiments": "node examples/experiments/run.mjs",
+    "race:apex": "node examples/apex-championship.mjs",
+    "bench": "node examples/run-suite.mjs --game all --out ./artifacts/microbot-runs",
+    "grade": "node examples/grade.mjs",
+    "grade:models": "node examples/grade.mjs --models examples/results --check --out artifacts/regrade"
+  }
+}

@@ -1,0 +1,34 @@
+[
+  {
+    "name": "x",
+    "path": "x",
+    "type": "number",
+    "center": 0,
+    "scale": 2.4,
+    "defaultVal": 0
+  },
+  {
+    "name": "v",
+    "path": "v",
+    "type": "number",
+    "center": 0,
+    "scale": 2,
+    "defaultVal": 0
+  },
+  {
+    "name": "angle",
+    "path": "angle",
+    "type": "number",
+    "center": 0,
+    "scale": 0.21,
+    "defaultVal": 0
+  },
+  {
+    "name": "omega",
+    "path": "omega",
+    "type": "number",
+    "center": 0,
+    "scale": 1.5,
+    "defaultVal": 0
+  }
+]

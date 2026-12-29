@@ -1,0 +1,220 @@
+{
+  "backend": "wasm-simd",
+  "firstSeed": 2100000,
+  "matches": 1024,
+  "ticks": 60,
+  "bytes": 224,
+  "gzip": 176,
+  "results": {
+    "blackout": {
+      "reset": {
+        "interceptPct": 49.9479,
+        "vsResetPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "vsLastPP": {
+          "delta": -37.6172,
+          "interval95": [
+            -39.0668,
+            -36.1676
+          ]
+        }
+      },
+      "last": {
+        "interceptPct": 87.5651,
+        "vsResetPP": {
+          "delta": 37.6172,
+          "interval95": [
+            36.1676,
+            39.0668
+          ]
+        },
+        "vsLastPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        }
+      },
+      "half": {
+        "interceptPct": 82.8792,
+        "vsResetPP": {
+          "delta": 32.9313,
+          "interval95": [
+            31.7549,
+            34.1077
+          ]
+        },
+        "vsLastPP": {
+          "delta": -4.6859,
+          "interval95": [
+            -5.1847,
+            -4.1871
+          ]
+        }
+      },
+      "long": {
+        "interceptPct": 83.1657,
+        "vsResetPP": {
+          "delta": 33.2178,
+          "interval95": [
+            31.753,
+            34.6825
+          ]
+        },
+        "vsLastPP": {
+          "delta": -4.3994,
+          "interval95": [
+            -4.7931,
+            -4.0057
+          ]
+        }
+      }
+    },
+    "noisy": {
+      "reset": {
+        "interceptPct": 70.2311,
+        "vsResetPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "vsLastPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        }
+      },
+      "last": {
+        "interceptPct": 70.2311,
+        "vsResetPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "vsLastPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        }
+      },
+      "half": {
+        "interceptPct": 71.0221,
+        "vsResetPP": {
+          "delta": 0.791,
+          "interval95": [
+            0.7115,
+            0.8706
+          ]
+        },
+        "vsLastPP": {
+          "delta": 0.791,
+          "interval95": [
+            0.7115,
+            0.8706
+          ]
+        }
+      },
+      "long": {
+        "interceptPct": 83.4977,
+        "vsResetPP": {
+          "delta": 13.2666,
+          "interval95": [
+            12.6429,
+            13.8903
+          ]
+        },
+        "vsLastPP": {
+          "delta": 13.2666,
+          "interval95": [
+            12.6429,
+            13.8903
+          ]
+        }
+      }
+    },
+    "zigzag": {
+      "reset": {
+        "interceptPct": 100,
+        "vsResetPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "vsLastPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        }
+      },
+      "last": {
+        "interceptPct": 100,
+        "vsResetPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "vsLastPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        }
+      },
+      "half": {
+        "interceptPct": 100,
+        "vsResetPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "vsLastPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        }
+      },
+      "long": {
+        "interceptPct": 70.4655,
+        "vsResetPP": {
+          "delta": -29.5345,
+          "interval95": [
+            -29.8481,
+            -29.2209
+          ]
+        },
+        "vsLastPP": {
+          "delta": -29.5345,
+          "interval95": [
+            -29.8481,
+            -29.2209
+          ]
+        }
+      }
+    }
+  }
+}

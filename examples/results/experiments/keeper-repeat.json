@@ -1,0 +1,2666 @@
+{
+  "backend": "wasm-simd",
+  "firstSeed": 2000000,
+  "matches": 2048,
+  "kicks": 48,
+  "bytes": 453,
+  "gzip": 317,
+  "results": {
+    "steady": {
+      "frozen": {
+        "savePct": 70.1365,
+        "vsFrozenPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -17.63,
+          "interval95": [
+            -17.9788,
+            -17.2812
+          ]
+        }
+      },
+      "running": {
+        "savePct": 87.7665,
+        "vsFrozenPP": {
+          "delta": 17.63,
+          "interval95": [
+            17.2812,
+            17.9788
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        }
+      },
+      "quickAverage": {
+        "savePct": 86.5448,
+        "vsFrozenPP": {
+          "delta": 16.4083,
+          "interval95": [
+            16.0491,
+            16.7675
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -1.2217,
+          "interval95": [
+            -1.3299,
+            -1.1135
+          ]
+        }
+      },
+      "runningStriker": {
+        "savePct": 86.792,
+        "vsFrozenPP": {
+          "delta": 16.6555,
+          "interval95": [
+            16.3159,
+            16.995
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -0.9745,
+          "interval95": [
+            -1.0929,
+            -0.8561
+          ]
+        }
+      },
+      "runningPrevious": {
+        "savePct": 86.6974,
+        "vsFrozenPP": {
+          "delta": 16.5609,
+          "interval95": [
+            16.2216,
+            16.9002
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -1.0691,
+          "interval95": [
+            -1.176,
+            -0.9623
+          ]
+        }
+      },
+      "fast": {
+        "savePct": 84.727,
+        "vsFrozenPP": {
+          "delta": 14.5905,
+          "interval95": [
+            14.2415,
+            14.9394
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -3.0396,
+          "interval95": [
+            -3.1886,
+            -2.8905
+          ]
+        }
+      },
+      "slow": {
+        "savePct": 84.6049,
+        "vsFrozenPP": {
+          "delta": 14.4684,
+          "interval95": [
+            14.1532,
+            14.7836
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -3.1616,
+          "interval95": [
+            -3.3269,
+            -2.9963
+          ]
+        }
+      },
+      "delayed": {
+        "savePct": 70.3512,
+        "vsFrozenPP": {
+          "delta": 0.2146,
+          "interval95": [
+            -0.2447,
+            0.674
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -17.4154,
+          "interval95": [
+            -17.8021,
+            -17.0286
+          ]
+        }
+      },
+      "striker": {
+        "savePct": 83.8796,
+        "vsFrozenPP": {
+          "delta": 13.7431,
+          "interval95": [
+            13.3998,
+            14.0864
+          ]
+        },
+        "comparison": "runningStriker",
+        "vsComparisonPP": {
+          "delta": -2.9124,
+          "interval95": [
+            -3.0725,
+            -2.7523
+          ]
+        }
+      },
+      "previous": {
+        "savePct": 83.7931,
+        "vsFrozenPP": {
+          "delta": 13.6566,
+          "interval95": [
+            13.317,
+            13.9963
+          ]
+        },
+        "comparison": "runningPrevious",
+        "vsComparisonPP": {
+          "delta": -2.9043,
+          "interval95": [
+            -3.0561,
+            -2.7524
+          ]
+        }
+      },
+      "select": {
+        "savePct": 81.2174,
+        "vsFrozenPP": {
+          "delta": 11.0809,
+          "interval95": [
+            10.7211,
+            11.4408
+          ]
+        },
+        "comparison": "selectRunning",
+        "vsComparisonPP": {
+          "delta": -2.9368,
+          "interval95": [
+            -3.1194,
+            -2.7542
+          ]
+        }
+      },
+      "selectRunning": {
+        "savePct": 84.1543,
+        "vsFrozenPP": {
+          "delta": 14.0177,
+          "interval95": [
+            13.6413,
+            14.3942
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -3.6123,
+          "interval95": [
+            -3.724,
+            -3.5005
+          ]
+        }
+      }
+    },
+    "switch": {
+      "frozen": {
+        "savePct": 70.1365,
+        "vsFrozenPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -13.9842,
+          "interval95": [
+            -14.3141,
+            -13.6543
+          ]
+        }
+      },
+      "running": {
+        "savePct": 84.1207,
+        "vsFrozenPP": {
+          "delta": 13.9842,
+          "interval95": [
+            13.6543,
+            14.3141
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        }
+      },
+      "quickAverage": {
+        "savePct": 84.5459,
+        "vsFrozenPP": {
+          "delta": 14.4094,
+          "interval95": [
+            14.0604,
+            14.7584
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 0.4252,
+          "interval95": [
+            0.2922,
+            0.5582
+          ]
+        }
+      },
+      "runningStriker": {
+        "savePct": 79.7007,
+        "vsFrozenPP": {
+          "delta": 9.5642,
+          "interval95": [
+            9.2667,
+            9.8617
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -4.42,
+          "interval95": [
+            -4.5843,
+            -4.2556
+          ]
+        }
+      },
+      "runningPrevious": {
+        "savePct": 82.1279,
+        "vsFrozenPP": {
+          "delta": 11.9914,
+          "interval95": [
+            11.6557,
+            12.327
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -1.9928,
+          "interval95": [
+            -2.1221,
+            -1.8635
+          ]
+        }
+      },
+      "fast": {
+        "savePct": 82.9539,
+        "vsFrozenPP": {
+          "delta": 12.8174,
+          "interval95": [
+            12.4793,
+            13.1555
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -1.1668,
+          "interval95": [
+            -1.3285,
+            -1.005
+          ]
+        }
+      },
+      "slow": {
+        "savePct": 79.4078,
+        "vsFrozenPP": {
+          "delta": 9.2712,
+          "interval95": [
+            9.0078,
+            9.5347
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -4.7129,
+          "interval95": [
+            -4.91,
+            -4.5159
+          ]
+        }
+      },
+      "delayed": {
+        "savePct": 70.934,
+        "vsFrozenPP": {
+          "delta": 0.7975,
+          "interval95": [
+            0.3842,
+            1.2109
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -13.1866,
+          "interval95": [
+            -13.5333,
+            -12.84
+          ]
+        }
+      },
+      "striker": {
+        "savePct": 80.4616,
+        "vsFrozenPP": {
+          "delta": 10.3251,
+          "interval95": [
+            10.0041,
+            10.6461
+          ]
+        },
+        "comparison": "runningStriker",
+        "vsComparisonPP": {
+          "delta": 0.7609,
+          "interval95": [
+            0.5781,
+            0.9437
+          ]
+        }
+      },
+      "previous": {
+        "savePct": 81.1971,
+        "vsFrozenPP": {
+          "delta": 11.0606,
+          "interval95": [
+            10.7267,
+            11.3945
+          ]
+        },
+        "comparison": "runningPrevious",
+        "vsComparisonPP": {
+          "delta": -0.9308,
+          "interval95": [
+            -1.0959,
+            -0.7657
+          ]
+        }
+      },
+      "select": {
+        "savePct": 78.9195,
+        "vsFrozenPP": {
+          "delta": 8.783,
+          "interval95": [
+            8.4462,
+            9.1197
+          ]
+        },
+        "comparison": "selectRunning",
+        "vsComparisonPP": {
+          "delta": -0.8972,
+          "interval95": [
+            -1.0892,
+            -0.7052
+          ]
+        }
+      },
+      "selectRunning": {
+        "savePct": 79.8167,
+        "vsFrozenPP": {
+          "delta": 9.6802,
+          "interval95": [
+            9.3454,
+            10.015
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -4.304,
+          "interval95": [
+            -4.4281,
+            -4.1799
+          ]
+        }
+      }
+    },
+    "unbiased": {
+      "frozen": {
+        "savePct": 70.1365,
+        "vsFrozenPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 4.5756,
+          "interval95": [
+            4.338,
+            4.8132
+          ]
+        }
+      },
+      "running": {
+        "savePct": 65.5609,
+        "vsFrozenPP": {
+          "delta": -4.5756,
+          "interval95": [
+            -4.8132,
+            -4.338
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        }
+      },
+      "quickAverage": {
+        "savePct": 60.4747,
+        "vsFrozenPP": {
+          "delta": -9.6619,
+          "interval95": [
+            -9.966,
+            -9.3577
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -5.0863,
+          "interval95": [
+            -5.3093,
+            -4.8632
+          ]
+        }
+      },
+      "runningStriker": {
+        "savePct": 65.9037,
+        "vsFrozenPP": {
+          "delta": -4.2328,
+          "interval95": [
+            -4.4648,
+            -4.0008
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 0.3428,
+          "interval95": [
+            0.1189,
+            0.5668
+          ]
+        }
+      },
+      "runningPrevious": {
+        "savePct": 65.92,
+        "vsFrozenPP": {
+          "delta": -4.2165,
+          "interval95": [
+            -4.447,
+            -3.986
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 0.3591,
+          "interval95": [
+            0.1284,
+            0.5897
+          ]
+        }
+      },
+      "fast": {
+        "savePct": 63.1073,
+        "vsFrozenPP": {
+          "delta": -7.0292,
+          "interval95": [
+            -7.3011,
+            -6.7573
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -2.4536,
+          "interval95": [
+            -2.6751,
+            -2.2321
+          ]
+        }
+      },
+      "slow": {
+        "savePct": 68.8151,
+        "vsFrozenPP": {
+          "delta": -1.3214,
+          "interval95": [
+            -1.4689,
+            -1.1739
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 3.2542,
+          "interval95": [
+            3.0477,
+            3.4607
+          ]
+        }
+      },
+      "delayed": {
+        "savePct": 57.6396,
+        "vsFrozenPP": {
+          "delta": -12.4969,
+          "interval95": [
+            -12.8753,
+            -12.1186
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -7.9213,
+          "interval95": [
+            -8.3053,
+            -7.5373
+          ]
+        }
+      },
+      "striker": {
+        "savePct": 63.5946,
+        "vsFrozenPP": {
+          "delta": -6.542,
+          "interval95": [
+            -6.8019,
+            -6.282
+          ]
+        },
+        "comparison": "runningStriker",
+        "vsComparisonPP": {
+          "delta": -2.3092,
+          "interval95": [
+            -2.5273,
+            -2.0911
+          ]
+        }
+      },
+      "previous": {
+        "savePct": 63.6729,
+        "vsFrozenPP": {
+          "delta": -6.4636,
+          "interval95": [
+            -6.7184,
+            -6.2088
+          ]
+        },
+        "comparison": "runningPrevious",
+        "vsComparisonPP": {
+          "delta": -2.2471,
+          "interval95": [
+            -2.4547,
+            -2.0395
+          ]
+        }
+      },
+      "select": {
+        "savePct": 67.2109,
+        "vsFrozenPP": {
+          "delta": -2.9256,
+          "interval95": [
+            -3.0745,
+            -2.7767
+          ]
+        },
+        "comparison": "selectRunning",
+        "vsComparisonPP": {
+          "delta": -0.649,
+          "interval95": [
+            -0.8142,
+            -0.4838
+          ]
+        }
+      },
+      "selectRunning": {
+        "savePct": 67.8599,
+        "vsFrozenPP": {
+          "delta": -2.2766,
+          "interval95": [
+            -2.4234,
+            -2.1298
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 2.299,
+          "interval95": [
+            2.0585,
+            2.5395
+          ]
+        }
+      }
+    },
+    "partners": {
+      "frozen": {
+        "savePct": 70.1365,
+        "vsFrozenPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 4.715,
+          "interval95": [
+            4.4776,
+            4.9523
+          ]
+        }
+      },
+      "running": {
+        "savePct": 65.4215,
+        "vsFrozenPP": {
+          "delta": -4.715,
+          "interval95": [
+            -4.9523,
+            -4.4776
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        }
+      },
+      "quickAverage": {
+        "savePct": 60.4441,
+        "vsFrozenPP": {
+          "delta": -9.6924,
+          "interval95": [
+            -10.0008,
+            -9.384
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -4.9774,
+          "interval95": [
+            -5.2066,
+            -4.7482
+          ]
+        }
+      },
+      "runningStriker": {
+        "savePct": 86.7889,
+        "vsFrozenPP": {
+          "delta": 16.6524,
+          "interval95": [
+            16.3126,
+            16.9922
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 21.3674,
+          "interval95": [
+            21.0325,
+            21.7023
+          ]
+        }
+      },
+      "runningPrevious": {
+        "savePct": 65.8162,
+        "vsFrozenPP": {
+          "delta": -4.3203,
+          "interval95": [
+            -4.5546,
+            -4.0859
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 0.3947,
+          "interval95": [
+            0.1638,
+            0.6256
+          ]
+        }
+      },
+      "fast": {
+        "savePct": 62.9496,
+        "vsFrozenPP": {
+          "delta": -7.1869,
+          "interval95": [
+            -7.4541,
+            -6.9196
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -2.4719,
+          "interval95": [
+            -2.689,
+            -2.2549
+          ]
+        }
+      },
+      "slow": {
+        "savePct": 68.8243,
+        "vsFrozenPP": {
+          "delta": -1.3123,
+          "interval95": [
+            -1.461,
+            -1.1635
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 3.4027,
+          "interval95": [
+            3.1949,
+            3.6105
+          ]
+        }
+      },
+      "delayed": {
+        "savePct": 57.6365,
+        "vsFrozenPP": {
+          "delta": -12.5,
+          "interval95": [
+            -12.8797,
+            -12.1203
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -7.785,
+          "interval95": [
+            -8.1584,
+            -7.4117
+          ]
+        }
+      },
+      "striker": {
+        "savePct": 83.8816,
+        "vsFrozenPP": {
+          "delta": 13.7451,
+          "interval95": [
+            13.4015,
+            14.0887
+          ]
+        },
+        "comparison": "runningStriker",
+        "vsComparisonPP": {
+          "delta": -2.9073,
+          "interval95": [
+            -3.0671,
+            -2.7475
+          ]
+        }
+      },
+      "previous": {
+        "savePct": 63.5905,
+        "vsFrozenPP": {
+          "delta": -6.546,
+          "interval95": [
+            -6.8058,
+            -6.2863
+          ]
+        },
+        "comparison": "runningPrevious",
+        "vsComparisonPP": {
+          "delta": -2.2257,
+          "interval95": [
+            -2.4385,
+            -2.013
+          ]
+        }
+      },
+      "select": {
+        "savePct": 78.8167,
+        "vsFrozenPP": {
+          "delta": 8.6802,
+          "interval95": [
+            8.3201,
+            9.0403
+          ]
+        },
+        "comparison": "selectRunning",
+        "vsComparisonPP": {
+          "delta": -2.8554,
+          "interval95": [
+            -3.0607,
+            -2.6501
+          ]
+        }
+      },
+      "selectRunning": {
+        "savePct": 81.6722,
+        "vsFrozenPP": {
+          "delta": 11.5356,
+          "interval95": [
+            11.1591,
+            11.9122
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 16.2506,
+          "interval95": [
+            15.8664,
+            16.6349
+          ]
+        }
+      }
+    },
+    "alternate": {
+      "frozen": {
+        "savePct": 70.1365,
+        "vsFrozenPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 5.0201,
+          "interval95": [
+            4.8725,
+            5.1677
+          ]
+        }
+      },
+      "running": {
+        "savePct": 65.1164,
+        "vsFrozenPP": {
+          "delta": -5.0201,
+          "interval95": [
+            -5.1677,
+            -4.8725
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        }
+      },
+      "quickAverage": {
+        "savePct": 44.6665,
+        "vsFrozenPP": {
+          "delta": -25.47,
+          "interval95": [
+            -25.7517,
+            -25.1882
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -20.4498,
+          "interval95": [
+            -20.742,
+            -20.1577
+          ]
+        }
+      },
+      "runningStriker": {
+        "savePct": 63.797,
+        "vsFrozenPP": {
+          "delta": -6.3395,
+          "interval95": [
+            -6.5395,
+            -6.1395
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -1.3194,
+          "interval95": [
+            -1.536,
+            -1.1027
+          ]
+        }
+      },
+      "runningPrevious": {
+        "savePct": 86.3993,
+        "vsFrozenPP": {
+          "delta": 16.2628,
+          "interval95": [
+            15.9298,
+            16.5958
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 21.283,
+          "interval95": [
+            20.9652,
+            21.6007
+          ]
+        }
+      },
+      "fast": {
+        "savePct": 53.1342,
+        "vsFrozenPP": {
+          "delta": -17.0024,
+          "interval95": [
+            -17.2234,
+            -16.7814
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -11.9822,
+          "interval95": [
+            -12.2221,
+            -11.7424
+          ]
+        }
+      },
+      "slow": {
+        "savePct": 68.9585,
+        "vsFrozenPP": {
+          "delta": -1.178,
+          "interval95": [
+            -1.2583,
+            -1.0976
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 3.8422,
+          "interval95": [
+            3.6908,
+            3.9935
+          ]
+        }
+      },
+      "delayed": {
+        "savePct": 62.8164,
+        "vsFrozenPP": {
+          "delta": -7.3201,
+          "interval95": [
+            -7.652,
+            -6.9883
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -2.3,
+          "interval95": [
+            -2.634,
+            -1.966
+          ]
+        }
+      },
+      "striker": {
+        "savePct": 58.9569,
+        "vsFrozenPP": {
+          "delta": -11.1796,
+          "interval95": [
+            -11.4261,
+            -10.9331
+          ]
+        },
+        "comparison": "runningStriker",
+        "vsComparisonPP": {
+          "delta": -4.8401,
+          "interval95": [
+            -5.0603,
+            -4.6199
+          ]
+        }
+      },
+      "previous": {
+        "savePct": 83.492,
+        "vsFrozenPP": {
+          "delta": 13.3555,
+          "interval95": [
+            13.0182,
+            13.6928
+          ]
+        },
+        "comparison": "runningPrevious",
+        "vsComparisonPP": {
+          "delta": -2.9073,
+          "interval95": [
+            -3.0616,
+            -2.753
+          ]
+        }
+      },
+      "select": {
+        "savePct": 79.0253,
+        "vsFrozenPP": {
+          "delta": 8.8888,
+          "interval95": [
+            8.5348,
+            9.2427
+          ]
+        },
+        "comparison": "selectRunning",
+        "vsComparisonPP": {
+          "delta": -2.654,
+          "interval95": [
+            -2.8562,
+            -2.4518
+          ]
+        }
+      },
+      "selectRunning": {
+        "savePct": 81.6793,
+        "vsFrozenPP": {
+          "delta": 11.5428,
+          "interval95": [
+            11.1711,
+            11.9144
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 16.5629,
+          "interval95": [
+            16.2092,
+            16.9166
+          ]
+        }
+      }
+    },
+    "mixed": {
+      "frozen": {
+        "savePct": 70.1365,
+        "vsFrozenPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -3.9561,
+          "interval95": [
+            -4.218,
+            -3.6942
+          ]
+        }
+      },
+      "running": {
+        "savePct": 74.0926,
+        "vsFrozenPP": {
+          "delta": 3.9561,
+          "interval95": [
+            3.6942,
+            4.218
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 0,
+          "interval95": [
+            0,
+            0
+          ]
+        }
+      },
+      "quickAverage": {
+        "savePct": 64.9974,
+        "vsFrozenPP": {
+          "delta": -5.1392,
+          "interval95": [
+            -5.462,
+            -4.8163
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -9.0953,
+          "interval95": [
+            -9.3072,
+            -8.8833
+          ]
+        }
+      },
+      "runningStriker": {
+        "savePct": 72.6603,
+        "vsFrozenPP": {
+          "delta": 2.5238,
+          "interval95": [
+            2.248,
+            2.7996
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -1.4323,
+          "interval95": [
+            -1.6206,
+            -1.244
+          ]
+        }
+      },
+      "runningPrevious": {
+        "savePct": 82.9753,
+        "vsFrozenPP": {
+          "delta": 12.8387,
+          "interval95": [
+            12.5226,
+            13.1549
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 8.8826,
+          "interval95": [
+            8.6459,
+            9.1194
+          ]
+        }
+      },
+      "fast": {
+        "savePct": 68.1285,
+        "vsFrozenPP": {
+          "delta": -2.0081,
+          "interval95": [
+            -2.2946,
+            -1.7215
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -5.9642,
+          "interval95": [
+            -6.168,
+            -5.7603
+          ]
+        }
+      },
+      "slow": {
+        "savePct": 74.1435,
+        "vsFrozenPP": {
+          "delta": 4.007,
+          "interval95": [
+            3.7867,
+            4.2272
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 0.0509,
+          "interval95": [
+            -0.1242,
+            0.2259
+          ]
+        }
+      },
+      "delayed": {
+        "savePct": 66.0706,
+        "vsFrozenPP": {
+          "delta": -4.066,
+          "interval95": [
+            -4.4361,
+            -3.6958
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": -8.0221,
+          "interval95": [
+            -8.3571,
+            -7.687
+          ]
+        }
+      },
+      "striker": {
+        "savePct": 70.223,
+        "vsFrozenPP": {
+          "delta": 0.0865,
+          "interval95": [
+            -0.2001,
+            0.373
+          ]
+        },
+        "comparison": "runningStriker",
+        "vsComparisonPP": {
+          "delta": -2.4373,
+          "interval95": [
+            -2.6394,
+            -2.2353
+          ]
+        }
+      },
+      "previous": {
+        "savePct": 82.0811,
+        "vsFrozenPP": {
+          "delta": 11.9446,
+          "interval95": [
+            11.6218,
+            12.2674
+          ]
+        },
+        "comparison": "runningPrevious",
+        "vsComparisonPP": {
+          "delta": -0.8942,
+          "interval95": [
+            -1.0646,
+            -0.7238
+          ]
+        }
+      },
+      "select": {
+        "savePct": 77.1261,
+        "vsFrozenPP": {
+          "delta": 6.9895,
+          "interval95": [
+            6.6778,
+            7.3013
+          ]
+        },
+        "comparison": "selectRunning",
+        "vsComparisonPP": {
+          "delta": -0.9969,
+          "interval95": [
+            -1.1872,
+            -0.8066
+          ]
+        }
+      },
+      "selectRunning": {
+        "savePct": 78.123,
+        "vsFrozenPP": {
+          "delta": 7.9865,
+          "interval95": [
+            7.6785,
+            8.2944
+          ]
+        },
+        "comparison": "running",
+        "vsComparisonPP": {
+          "delta": 4.0304,
+          "interval95": [
+            3.8037,
+            4.2571
+          ]
+        }
+      }
+    }
+  },
+  "afterSwitch": {
+    "frozen": {
+      "firstFourPct": 70.3735,
+      "vsRunningPP": {
+        "delta": 19.7266,
+        "interval95": [
+          18.8647,
+          20.5884
+        ]
+      }
+    },
+    "running": {
+      "firstFourPct": 50.647,
+      "vsRunningPP": {
+        "delta": 0,
+        "interval95": [
+          0,
+          0
+        ]
+      }
+    },
+    "quickAverage": {
+      "firstFourPct": 63.0127,
+      "vsRunningPP": {
+        "delta": 12.3657,
+        "interval95": [
+          11.4793,
+          13.2521
+        ]
+      }
+    },
+    "runningStriker": {
+      "firstFourPct": 37.9761,
+      "vsRunningPP": {
+        "delta": -12.6709,
+        "interval95": [
+          -13.5351,
+          -11.8067
+        ]
+      }
+    },
+    "runningPrevious": {
+      "firstFourPct": 50.5981,
+      "vsRunningPP": {
+        "delta": -0.0488,
+        "interval95": [
+          -0.7172,
+          0.6195
+        ]
+      }
+    },
+    "fast": {
+      "firstFourPct": 64.0991,
+      "vsRunningPP": {
+        "delta": 13.4521,
+        "interval95": [
+          12.5443,
+          14.36
+        ]
+      }
+    },
+    "slow": {
+      "firstFourPct": 49.9023,
+      "vsRunningPP": {
+        "delta": -0.7446,
+        "interval95": [
+          -1.4843,
+          -0.005
+        ]
+      }
+    },
+    "delayed": {
+      "firstFourPct": 44.4824,
+      "vsRunningPP": {
+        "delta": -6.1646,
+        "interval95": [
+          -7.694,
+          -4.6351
+        ]
+      }
+    },
+    "striker": {
+      "firstFourPct": 52.3682,
+      "vsRunningPP": {
+        "delta": 1.7212,
+        "interval95": [
+          0.8064,
+          2.636
+        ]
+      }
+    },
+    "previous": {
+      "firstFourPct": 57.1411,
+      "vsRunningPP": {
+        "delta": 6.4941,
+        "interval95": [
+          5.6427,
+          7.3456
+        ]
+      }
+    },
+    "select": {
+      "firstFourPct": 61.6455,
+      "vsRunningPP": {
+        "delta": 10.9985,
+        "interval95": [
+          10.0417,
+          11.9554
+        ]
+      }
+    },
+    "selectRunning": {
+      "firstFourPct": 52.832,
+      "vsRunningPP": {
+        "delta": 2.1851,
+        "interval95": [
+          1.614,
+          2.7561
+        ]
+      }
+    }
+  },
+  "timeline": {
+    "frozen": {
+      "savePct": [
+        72.3145,
+        70.4102,
+        68.7012,
+        71.1426,
+        70.166,
+        70.0195,
+        70.8008,
+        69.7754,
+        69.873,
+        68.2129,
+        69.043,
+        71.2891,
+        69.1406,
+        69.8242,
+        70.8496,
+        70.9473,
+        69.7266,
+        70.9473,
+        68.9941,
+        72.3633,
+        69.9219,
+        68.5059,
+        69.8242,
+        69.6777,
+        69.2383,
+        71.9238,
+        69.6289,
+        70.7031,
+        71.4355,
+        70.752,
+        69.1895,
+        70.9473,
+        70.6055,
+        70.2637,
+        69.8242,
+        69.0918,
+        68.75,
+        70.0684,
+        71.9727,
+        70.9961,
+        69.7266,
+        70.166,
+        70.5566,
+        70.752,
+        69.5801,
+        68.3105,
+        68.1641,
+        71.4355
+      ],
+      "newSidePct": [
+        33.3008,
+        33.5449,
+        34.4727,
+        32.9102,
+        33.5449,
+        33.5938,
+        33.1543,
+        33.6914,
+        33.6426,
+        35.8398,
+        35.2051,
+        33.252,
+        34.5215,
+        33.9844,
+        33.5938,
+        32.9102,
+        34.375,
+        32.2754,
+        34.9609,
+        32.2266,
+        33.4473,
+        35.2051,
+        33.8867,
+        35.9375,
+        65.5273,
+        67.9199,
+        65.7715,
+        66.5039,
+        67.8223,
+        66.4063,
+        64.502,
+        67.627,
+        66.8945,
+        66.7969,
+        64.8438,
+        64.5508,
+        63.9648,
+        66.9922,
+        67.8711,
+        67.2852,
+        65.4297,
+        65.6738,
+        66.3086,
+        66.3574,
+        64.4043,
+        65.0391,
+        64.7949,
+        66.5527
+      ]
+    },
+    "running": {
+      "savePct": [
+        72.3145,
+        80.0293,
+        81.25,
+        82.4707,
+        86.5723,
+        88.3789,
+        88.3789,
+        88.0371,
+        88.0859,
+        87.793,
+        88.3789,
+        89.1602,
+        89.0137,
+        88.2324,
+        88.4766,
+        88.916,
+        88.1836,
+        88.2813,
+        89.1602,
+        88.9648,
+        88.1836,
+        88.0859,
+        89.5508,
+        88.2813,
+        17.8223,
+        47.998,
+        64.4531,
+        72.3145,
+        81.4941,
+        82.959,
+        84.8145,
+        86.9141,
+        88.2324,
+        88.5254,
+        89.209,
+        86.8652,
+        88.1348,
+        88.5254,
+        90.1367,
+        87.5,
+        88.1836,
+        89.0137,
+        88.8184,
+        87.6953,
+        88.0371,
+        88.9648,
+        88.4766,
+        88.5254
+      ],
+      "newSidePct": [
+        33.3008,
+        18.3594,
+        16.9434,
+        16.9922,
+        8.0566,
+        5.7617,
+        4.1504,
+        3.9063,
+        3.418,
+        4.3457,
+        4.1504,
+        3.6621,
+        3.418,
+        3.2715,
+        2.8809,
+        3.2227,
+        3.3203,
+        3.2227,
+        2.8809,
+        3.2227,
+        2.5879,
+        3.0273,
+        2.9297,
+        3.2715,
+        8.252,
+        40.6738,
+        60.498,
+        69.873,
+        81.5918,
+        85.3516,
+        91.6504,
+        92.4805,
+        94.3848,
+        95.8984,
+        96.0449,
+        96.4844,
+        95.8496,
+        96.6797,
+        97.3633,
+        96.9727,
+        96.1914,
+        96.5332,
+        97.168,
+        96.7773,
+        96.6309,
+        96.5332,
+        97.2168,
+        96.5332
+      ]
+    },
+    "quickAverage": {
+      "savePct": [
+        72.3145,
+        80.0293,
+        85.0098,
+        86.8164,
+        87.6953,
+        87.5977,
+        87.4023,
+        86.8652,
+        86.9629,
+        86.377,
+        87.2559,
+        87.8906,
+        87.3535,
+        86.7188,
+        87.3535,
+        87.9395,
+        86.377,
+        87.0605,
+        87.207,
+        87.6953,
+        87.2559,
+        86.084,
+        88.0859,
+        86.6699,
+        19.2383,
+        68.3105,
+        80.0781,
+        84.4238,
+        87.2559,
+        86.9629,
+        85.8398,
+        86.2305,
+        87.6953,
+        87.4512,
+        88.2324,
+        85.2051,
+        86.7676,
+        87.207,
+        88.3301,
+        86.084,
+        86.8652,
+        86.7188,
+        87.3047,
+        86.6699,
+        86.2305,
+        87.4512,
+        86.4746,
+        87.1582
+      ],
+      "newSidePct": [
+        33.3008,
+        18.3594,
+        8.3984,
+        5.127,
+        6.0547,
+        5.4688,
+        4.6387,
+        5.0781,
+        5.0293,
+        5.957,
+        5.3711,
+        5.127,
+        4.8828,
+        4.7852,
+        4.3945,
+        4.9805,
+        5.7129,
+        4.834,
+        5.3223,
+        4.9805,
+        4.2969,
+        5.8105,
+        4.8828,
+        5.8594,
+        10.4492,
+        65.5762,
+        81.7871,
+        91.5527,
+        94.5801,
+        94.8242,
+        95.1172,
+        93.0664,
+        94.3359,
+        95.3125,
+        95.2637,
+        94.9219,
+        94.3848,
+        94.6777,
+        95.3613,
+        95.3613,
+        93.9941,
+        94.043,
+        95.0684,
+        95.166,
+        93.9453,
+        94.5313,
+        94.6289,
+        94.7754
+      ]
+    },
+    "runningStriker": {
+      "savePct": [
+        72.3145,
+        76.0254,
+        77.9297,
+        79.834,
+        81.1523,
+        82.5684,
+        83.7891,
+        85.3027,
+        86.1328,
+        85.4004,
+        85.9863,
+        88.3789,
+        87.5977,
+        86.5723,
+        87.8418,
+        88.3789,
+        87.7441,
+        87.3047,
+        88.916,
+        88.7207,
+        87.5488,
+        87.7441,
+        87.793,
+        88.0371,
+        19.1406,
+        32.6172,
+        45.459,
+        54.6875,
+        61.2305,
+        67.4805,
+        70.752,
+        74.5117,
+        78.3691,
+        80.0293,
+        80.6641,
+        81.1035,
+        82.666,
+        84.8145,
+        87.0605,
+        85.2539,
+        86.7188,
+        87.5,
+        87.6465,
+        86.9629,
+        87.207,
+        88.4766,
+        87.8906,
+        88.3789
+      ],
+      "newSidePct": [
+        33.3008,
+        25.1953,
+        21.7285,
+        19.7266,
+        17.9688,
+        16.1621,
+        13.3301,
+        10.9375,
+        8.9844,
+        9.9609,
+        7.6172,
+        6.2012,
+        5.5176,
+        6.1035,
+        4.6875,
+        5.5176,
+        4.4434,
+        4.9805,
+        4.0039,
+        4.248,
+        3.6133,
+        4.0527,
+        4.0039,
+        3.5156,
+        9.4727,
+        24.6094,
+        38.2813,
+        48.6328,
+        57.2266,
+        64.5996,
+        67.8223,
+        73.4375,
+        77.8809,
+        81.0547,
+        82.8125,
+        86.4258,
+        87.0605,
+        90.4297,
+        92.1387,
+        91.9922,
+        93.457,
+        92.8711,
+        95.1172,
+        94.5801,
+        95.0195,
+        94.6777,
+        95.6543,
+        95.5078
+      ]
+    },
+    "runningPrevious": {
+      "savePct": [
+        72.3145,
+        70.4102,
+        81.25,
+        80.2246,
+        81.0547,
+        84.7168,
+        86.4258,
+        86.7188,
+        87.207,
+        86.1816,
+        87.5,
+        88.1348,
+        87.4023,
+        86.8652,
+        87.8418,
+        88.1836,
+        86.6699,
+        87.4023,
+        88.3789,
+        88.1348,
+        87.1582,
+        87.3047,
+        88.6719,
+        87.5488,
+        20.4102,
+        46.3379,
+        64.9414,
+        70.7031,
+        77.7344,
+        78.9551,
+        80.957,
+        82.5684,
+        84.1797,
+        85.3516,
+        85.1563,
+        83.8867,
+        85.6934,
+        86.4258,
+        88.0859,
+        85.5957,
+        85.498,
+        86.7188,
+        86.7676,
+        86.1328,
+        86.084,
+        86.5723,
+        86.1816,
+        87.5
+      ],
+      "newSidePct": [
+        33.3008,
+        33.5449,
+        16.9434,
+        19.1406,
+        18.75,
+        11.2793,
+        8.5449,
+        7.2754,
+        5.8594,
+        7.8125,
+        6.2012,
+        5.6641,
+        5.5176,
+        5.6152,
+        4.7852,
+        5.3223,
+        5.7129,
+        4.6875,
+        4.9316,
+        5.0293,
+        4.1016,
+        4.7852,
+        4.6875,
+        4.8828,
+        11.3281,
+        38.8184,
+        60.9863,
+        68.5547,
+        77.7344,
+        81.1523,
+        86.0352,
+        86.5723,
+        88.9648,
+        90.8691,
+        90.5273,
+        91.8457,
+        91.748,
+        93.0176,
+        93.9453,
+        93.2129,
+        91.4551,
+        92.7734,
+        94.5313,
+        93.6523,
+        93.2129,
+        93.2617,
+        93.6523,
+        94.043
+      ]
+    },
+    "fast": {
+      "savePct": [
+        72.3145,
+        76.6113,
+        82.5195,
+        84.9609,
+        84.6191,
+        86.2305,
+        86.9629,
+        84.7656,
+        86.0352,
+        85.0098,
+        84.6191,
+        86.6699,
+        85.791,
+        84.4727,
+        85.4492,
+        85.6934,
+        84.9121,
+        84.4238,
+        84.9121,
+        86.1816,
+        84.9121,
+        85.0098,
+        86.0352,
+        84.5215,
+        27.7344,
+        69.1406,
+        77.0996,
+        82.4219,
+        84.6191,
+        84.8145,
+        84.2773,
+        84.4238,
+        86.4746,
+        85.5957,
+        85.4004,
+        83.5449,
+        84.7168,
+        85.8887,
+        86.6699,
+        84.4238,
+        84.5703,
+        84.6191,
+        86.377,
+        85.4004,
+        84.4727,
+        85.5469,
+        84.6191,
+        85.3027
+      ],
+      "newSidePct": [
+        33.3008,
+        24.0234,
+        14.0137,
+        10.8887,
+        11.5723,
+        9.7656,
+        9.2773,
+        9.0332,
+        9.1797,
+        10.4492,
+        9.668,
+        8.4961,
+        8.7891,
+        9.1797,
+        8.8379,
+        9.4727,
+        9.6191,
+        9.0332,
+        9.375,
+        9.3262,
+        8.7891,
+        9.8145,
+        8.6914,
+        9.8633,
+        20.0195,
+        65.8203,
+        77.7344,
+        86.1328,
+        88.916,
+        90.2344,
+        89.6484,
+        89.8926,
+        90.8691,
+        91.1133,
+        90.5762,
+        90.918,
+        90.2832,
+        91.0156,
+        91.9434,
+        90.9668,
+        89.4531,
+        89.5996,
+        92.3828,
+        91.0645,
+        89.5508,
+        90.8691,
+        90.332,
+        89.9902
+      ]
+    },
+    "slow": {
+      "savePct": [
+        72.3145,
+        70.4102,
+        71.5332,
+        77.7832,
+        78.2715,
+        81.0059,
+        83.1055,
+        83.252,
+        83.4473,
+        82.5195,
+        83.8867,
+        86.4258,
+        84.8145,
+        84.2773,
+        86.2305,
+        85.791,
+        84.8633,
+        85.0586,
+        86.4746,
+        86.7188,
+        85.7422,
+        85.791,
+        86.5723,
+        86.0352,
+        32.4219,
+        47.5586,
+        54.5898,
+        65.0391,
+        68.457,
+        71.4844,
+        72.7051,
+        75.8789,
+        78.6621,
+        80.127,
+        81.25,
+        80.8594,
+        83.1543,
+        83.1543,
+        85.1074,
+        84.0332,
+        84.4238,
+        84.9121,
+        85.5957,
+        85.9375,
+        85.1563,
+        86.5723,
+        85.5469,
+        86.6211
+      ],
+      "newSidePct": [
+        33.3008,
+        33.5449,
+        30.7617,
+        24.0234,
+        21.6309,
+        19.1895,
+        16.748,
+        15.625,
+        14.209,
+        16.6504,
+        14.209,
+        12.6465,
+        12.5977,
+        11.7188,
+        11.1816,
+        11.0352,
+        11.3281,
+        10.1563,
+        9.4727,
+        10.0586,
+        9.4238,
+        10.6934,
+        9.1309,
+        9.3262,
+        24.2188,
+        39.8438,
+        48.9746,
+        59.8633,
+        64.8438,
+        67.7246,
+        69.5801,
+        74.3164,
+        77.7832,
+        79.5898,
+        80.957,
+        83.0566,
+        83.252,
+        85.9375,
+        87.0605,
+        87.9395,
+        85.9863,
+        88.1348,
+        89.3555,
+        88.7695,
+        88.2813,
+        90.4297,
+        89.5996,
+        89.2578
+      ]
+    },
+    "delayed": {
+      "savePct": [
+        72.3145,
+        70.4102,
+        68.7012,
+        71.1426,
+        76.0254,
+        83.8379,
+        84.9609,
+        86.8164,
+        87.6953,
+        87.6953,
+        87.207,
+        85.4492,
+        75.5859,
+        65.3809,
+        56.0059,
+        54.4434,
+        53.8574,
+        62.4023,
+        69.873,
+        76.8555,
+        80.7129,
+        83.0078,
+        83.4961,
+        82.666,
+        30.2246,
+        40.0879,
+        49.707,
+        57.9102,
+        73.584,
+        80.3223,
+        83.3984,
+        87.2559,
+        87.9395,
+        85.6445,
+        78.0273,
+        67.3828,
+        55.3223,
+        44.9707,
+        39.4043,
+        44.1406,
+        50.6836,
+        61.5723,
+        71.2891,
+        78.125,
+        83.5449,
+        85.498,
+        83.6426,
+        78.6133
+      ],
+      "newSidePct": [
+        33.3008,
+        33.5449,
+        34.4727,
+        32.9102,
+        24.2676,
+        11.7676,
+        8.0566,
+        4.4434,
+        2.5391,
+        3.7598,
+        4.6387,
+        9.9121,
+        21.6309,
+        36.1816,
+        46.9727,
+        49.2188,
+        49.1699,
+        38.7695,
+        27.832,
+        19.7266,
+        13.0859,
+        9.2773,
+        9.082,
+        10.9375,
+        23.0957,
+        34.7168,
+        46.4355,
+        56.543,
+        75.8301,
+        86.2305,
+        91.9922,
+        95.2637,
+        94.9707,
+        91.6504,
+        82.4219,
+        69.9707,
+        52.8809,
+        40.918,
+        35.2051,
+        38.8672,
+        48.3398,
+        61.8652,
+        75.7324,
+        84.2773,
+        90.2832,
+        92.5781,
+        90.7227,
+        83.0078
+      ]
+    },
+    "striker": {
+      "savePct": [
+        72.3145,
+        73.6328,
+        76.2695,
+        78.5156,
+        81.3477,
+        82.5684,
+        83.8867,
+        83.8867,
+        85.1563,
+        83.5449,
+        83.5449,
+        86.7676,
+        84.668,
+        83.9355,
+        85.4492,
+        85.4492,
+        84.7168,
+        83.9844,
+        86.2793,
+        85.4004,
+        85.0586,
+        84.5215,
+        85.498,
+        84.0332,
+        30.2246,
+        48.8281,
+        62.207,
+        68.2129,
+        75.2441,
+        77.9785,
+        79.541,
+        81.8359,
+        83.3496,
+        83.1543,
+        83.0566,
+        81.9336,
+        83.0566,
+        84.7656,
+        86.2793,
+        83.7891,
+        83.7402,
+        85.4492,
+        85.4492,
+        84.4727,
+        84.6191,
+        85.4492,
+        84.4238,
+        84.668
+      ],
+      "newSidePct": [
+        33.3008,
+        28.5645,
+        23.7793,
+        20.166,
+        16.5039,
+        14.1113,
+        12.9395,
+        12.1582,
+        10.9375,
+        12.5977,
+        10.6445,
+        9.5703,
+        10.0098,
+        10.791,
+        9.9121,
+        10.2051,
+        10.1074,
+        9.668,
+        9.1797,
+        10.4004,
+        9.1309,
+        11.5723,
+        9.5215,
+        10.0586,
+        22.1191,
+        43.2617,
+        58.6426,
+        67.041,
+        75.6348,
+        79.7852,
+        81.4941,
+        84.4727,
+        86.377,
+        87.207,
+        87.5488,
+        88.2324,
+        89.4043,
+        89.7949,
+        90.4785,
+        90.0391,
+        89.0137,
+        89.3555,
+        90.8691,
+        90.1367,
+        88.8184,
+        90.2832,
+        89.7461,
+        89.0625
+      ]
+    },
+    "previous": {
+      "savePct": [
+        72.3145,
+        70.4102,
+        76.5625,
+        81.8359,
+        82.6172,
+        84.6191,
+        85.4004,
+        84.1309,
+        84.7656,
+        83.4473,
+        84.082,
+        85.4004,
+        84.4238,
+        84.1797,
+        84.7168,
+        85.4492,
+        84.3262,
+        84.082,
+        84.8633,
+        85.3516,
+        83.8867,
+        84.8633,
+        84.8145,
+        84.2285,
+        31.0547,
+        48.2422,
+        72.168,
+        77.0996,
+        82.0313,
+        83.1055,
+        82.5195,
+        83.9844,
+        84.1309,
+        83.8867,
+        83.8379,
+        82.2754,
+        83.1055,
+        84.6191,
+        85.9375,
+        83.2031,
+        84.1797,
+        84.375,
+        84.1797,
+        84.6191,
+        84.2285,
+        84.7656,
+        84.0332,
+        85.1074
+      ],
+      "newSidePct": [
+        33.3008,
+        33.5449,
+        23.3887,
+        15.6738,
+        14.2578,
+        12.4512,
+        11.7188,
+        10.5469,
+        11.2305,
+        12.8906,
+        11.084,
+        10.2539,
+        10.6445,
+        10.2539,
+        10.0586,
+        10.791,
+        11.4746,
+        9.9609,
+        10.5957,
+        10.6445,
+        10.0098,
+        10.4492,
+        10.3027,
+        10.6445,
+        22.7539,
+        41.1133,
+        70.9473,
+        79.3457,
+        84.4727,
+        86.9629,
+        87.1094,
+        88.3789,
+        88.3301,
+        88.916,
+        88.4277,
+        89.1602,
+        88.4766,
+        89.5508,
+        90.625,
+        89.4531,
+        88.5742,
+        89.1602,
+        89.7949,
+        89.8926,
+        89.1113,
+        90.2832,
+        89.5508,
+        89.4043
+      ]
+    },
+    "select": {
+      "savePct": [
+        72.3145,
+        70.4102,
+        70.8496,
+        75.8301,
+        76.3184,
+        79.4434,
+        81.3477,
+        79.541,
+        80.3711,
+        80.3223,
+        80.8105,
+        83.252,
+        81.9336,
+        81.3965,
+        83.1543,
+        83.6914,
+        82.2754,
+        81.9824,
+        83.1055,
+        83.252,
+        83.1055,
+        82.9102,
+        82.3242,
+        82.4219,
+        35.0586,
+        63.2813,
+        72.0215,
+        76.2207,
+        78.6133,
+        79.0527,
+        79.0527,
+        80.5176,
+        79.248,
+        79.9805,
+        79.4434,
+        78.2227,
+        79.7363,
+        81.9336,
+        83.1543,
+        81.4941,
+        81.3477,
+        81.8359,
+        83.0078,
+        83.0078,
+        81.8359,
+        83.252,
+        81.4941,
+        82.959
+      ],
+      "newSidePct": [
+        33.3008,
+        33.5449,
+        31.0547,
+        24.9023,
+        23.3887,
+        19.7754,
+        17.8223,
+        16.6016,
+        17.2852,
+        16.7969,
+        14.8438,
+        13.7695,
+        14.502,
+        13.1348,
+        12.6953,
+        13.916,
+        13.5254,
+        13.5254,
+        13.3301,
+        13.4277,
+        12.6465,
+        14.0625,
+        13.3789,
+        13.8184,
+        28.0273,
+        58.7891,
+        70.7031,
+        77.002,
+        80.1758,
+        81.25,
+        81.5918,
+        82.1777,
+        81.9824,
+        83.1543,
+        82.2754,
+        81.6895,
+        81.6895,
+        85.8887,
+        87.1582,
+        85.791,
+        84.8633,
+        85.8398,
+        87.9395,
+        87.1094,
+        85.3516,
+        86.8164,
+        85.2539,
+        86.7676
+      ]
+    },
+    "selectRunning": {
+      "savePct": [
+        72.3145,
+        70.4102,
+        71.0938,
+        74.8047,
+        76.416,
+        80.3711,
+        81.5918,
+        81.8848,
+        82.666,
+        82.6172,
+        83.5449,
+        86.2793,
+        84.9121,
+        85.3027,
+        86.6699,
+        87.1094,
+        85.8398,
+        85.6445,
+        86.0352,
+        86.8652,
+        85.6445,
+        85.3516,
+        86.5723,
+        86.084,
+        24.6094,
+        51.709,
+        64.4531,
+        70.5566,
+        77.002,
+        76.123,
+        77.7344,
+        79.4434,
+        78.8574,
+        79.248,
+        80.0293,
+        77.832,
+        79.3457,
+        84.1309,
+        85.498,
+        84.2285,
+        84.3262,
+        85.4004,
+        86.5234,
+        85.3027,
+        85.2051,
+        86.0352,
+        84.9121,
+        86.6699
+      ],
+      "newSidePct": [
+        33.3008,
+        33.5449,
+        31.2988,
+        27.5879,
+        22.8027,
+        18.9453,
+        15.7227,
+        13.6719,
+        12.8418,
+        12.0605,
+        10.8398,
+        9.4727,
+        8.8867,
+        7.666,
+        6.8359,
+        7.2754,
+        6.6406,
+        8.0078,
+        7.4707,
+        6.9824,
+        6.8848,
+        7.5195,
+        7.5684,
+        7.8125,
+        16.1133,
+        44.9707,
+        60.5957,
+        66.8457,
+        75.0488,
+        76.2695,
+        79.5898,
+        80.7129,
+        81.3965,
+        82.2266,
+        81.7871,
+        81.9824,
+        80.9082,
+        88.0859,
+        90.8691,
+        91.0645,
+        90.8691,
+        91.6504,
+        93.5059,
+        92.627,
+        91.5527,
+        92.041,
+        91.9922,
+        93.1152
+      ]
+    }
+  }
+}

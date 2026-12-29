@@ -1,0 +1,58 @@
+[
+  {
+    "name": "near",
+    "path": "near",
+    "type": "number",
+    "center": 0,
+    "scale": 0.7,
+    "defaultVal": 0
+  },
+  {
+    "name": "far",
+    "path": "far",
+    "type": "number",
+    "center": 0,
+    "scale": 1.2,
+    "defaultVal": 0
+  },
+  {
+    "name": "offset",
+    "path": "offset",
+    "type": "number",
+    "center": 0,
+    "scale": 1.5,
+    "defaultVal": 0
+  },
+  {
+    "name": "speed",
+    "path": "speed",
+    "type": "number",
+    "center": 0,
+    "scale": 35,
+    "defaultVal": 0
+  },
+  {
+    "name": "slip",
+    "path": "slip",
+    "type": "number",
+    "center": 0,
+    "scale": 6,
+    "defaultVal": 0
+  },
+  {
+    "name": "yaw",
+    "path": "yaw",
+    "type": "number",
+    "center": 0,
+    "scale": 2.5,
+    "defaultVal": 0
+  },
+  {
+    "name": "margin",
+    "path": "margin",
+    "type": "number",
+    "center": 0,
+    "scale": 12,
+    "defaultVal": 0
+  }
+]

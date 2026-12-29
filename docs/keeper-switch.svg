@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360" role="img" aria-labelledby="title desc">
+  <title id="title">Shots saved around the striker’s switch on kick 25</title>
+  <desc id="desc">Mean save rates for kicks 21 through 33 of 2,048 matches. Fast weights recover from 28.4% on kick 25 to 82.8% by kick 28. The frozen network stays near 70%.</desc>
+  <!-- examples/results/experiments/keeper.json, timeline[mode].savePct[20..32] -->
+  <style>
+    text { font: 15px system-ui, sans-serif; fill: #34455a }
+    .heading { font-size: 20px; font-weight: 700 }
+    .label { font-size: 15px; font-weight: 700; fill: #175bbc }
+    .paper { fill: #fafbfd }
+    .grid { stroke: #d8dfe9 }
+    .switch { stroke: #667488; stroke-dasharray: 4 4 }
+    .fast { stroke: #175bbc; stroke-width: 3.6 }
+    .frozen { stroke: #606b7e; stroke-dasharray: 8 5 }
+    .quickAverage { stroke: #087456; stroke-dasharray: 3 3 }
+    .slow { stroke: #b1520b; stroke-dasharray: 11 4 2 4 }
+    @media (prefers-color-scheme: dark) {
+      .paper { fill: #111b29 }
+      text { fill: #dee7f4 }
+      .grid { stroke: #324358 }
+      .switch, .frozen { stroke: #b5c2d4 }
+      .fast { stroke: #7cb8ff }
+      .label { fill: #7cb8ff }
+      .quickAverage { stroke: #53d5ab }
+      .slow { stroke: #ffb36e }
+    }
+  </style>
+  <rect class="paper" width="800" height="360" rx="12"/>
+  <text x="26" y="32" class="heading">Shots saved by kick</text>
+  <text x="773" y="32" text-anchor="end">2,048 simulated shootouts</text>
+  <g stroke-width="2.6">
+    <path d="M26 59h33" class="fast"/><text x="67" y="64">Fast weights</text>
+    <path d="M218 59h33" class="frozen"/><text x="259" y="64">Frozen</text>
+    <path d="M354 59h33" class="quickAverage"/><text x="395" y="64">50% running average</text>
+    <path d="M603 59h33" class="slow"/><text x="644" y="64">Slower updates</text>
+  </g>
+  <g text-anchor="end">
+    <path class="grid" d="M76 306.00H772"/><text x="62" y="311">0%</text>
+    <path class="grid" d="M76 256.00H772"/><text x="62" y="261">25%</text>
+    <path class="grid" d="M76 206.00H772"/><text x="62" y="211">50%</text>
+    <path class="grid" d="M76 156.00H772"/><text x="62" y="161">75%</text>
+    <path class="grid" d="M76 106.00H772"/><text x="62" y="111">100%</text>
+  </g>
+  <path class="switch" d="M308 101V306"/>
+  <text x="308" y="94" text-anchor="middle" style="font-weight:600">Striker switches sides</text>
+  <g fill="none" stroke-width="2.6" stroke-linejoin="round">
+    <polyline class="slow" points="76,133.64 134,135.00 192,135.39 250,133.54 308,237.64 366,213.91 424,194.57 482,174.65 540,169.96 598,164.11 656,158.15 714,158.34 772,151.51"/>
+    <polyline class="quickAverage" points="76,131.59 134,129.44 192,132.37 250,130.51 308,267.62 366,169.87 424,145.75 482,135.79 540,132.86 598,133.34 656,132.17 714,131.20 772,130.51"/>
+    <polyline class="frozen" points="76,163.42 134,166.74 192,167.72 250,166.94 308,164.11 366,165.67 424,164.79 482,163.23 540,165.77 598,164.69 656,163.23 714,168.40 772,166.55"/>
+    <polyline class="fast" points="76,136.66 134,136.27 192,136.76 250,134.91 308,249.26 366,170.45 424,150.82 482,140.47 540,138.32 598,138.62 656,135.20 714,135.49 772,132.95"/>
+  </g>
+  <circle class="fast paper" cx="308" cy="249.26" r="4.5"/>
+  <text class="label" x="324" y="272">28.4%</text>
+  <circle class="fast paper" cx="482" cy="140.47" r="4.5"/>
+  <text class="label" x="484" y="121">82.8%</text>
+  <g text-anchor="middle">
+    <text x="76" y="332">21</text>
+    <text x="134" y="332">22</text>
+    <text x="192" y="332">23</text>
+    <text x="250" y="332">24</text>
+    <text x="308" y="332">25</text>
+    <text x="366" y="332">26</text>
+    <text x="424" y="332">27</text>
+    <text x="482" y="332">28</text>
+    <text x="540" y="332">29</text>
+    <text x="598" y="332">30</text>
+    <text x="656" y="332">31</text>
+    <text x="714" y="332">32</text>
+    <text x="772" y="332">33</text>
+  </g>
+  <text x="62" y="332" text-anchor="end">Kick</text>
+</svg>
