@@ -123,9 +123,13 @@ export class MicroBot {
     this.descOff = 0;
     let cursor = align16(numOps * OP_DESC_SIZE);
     this.filmSlots = [];
+    this.memoryBytes = 0;
 
     for (let k = 0; k < numOps; k++) {
       const op = this.ops[k];
+      if (op.op === OP_EMA_STATE) {
+        this.memoryBytes = Math.max(this.memoryBytes, (op.p1 ?? 0) + op.p0);
+      }
       let wOff = 0;
       let bOff = 0;
 
@@ -273,8 +277,14 @@ export class MicroBot {
     return new Int32Array(this.b.i32.subarray(base, base + len));
   }
 
-  /** Run the mounted graph in one JS->WASM boundary crossing. */
-  run({ inputs = null, inputOff = this.lastInputOff, chip = undefined, extraWrites = null, outputOff = this.lastOutputOff, outputDim = this.lastOutputDim, clearOutput = false } = {}) {
+  /** Pass an exact-size Int32Array as output to reuse it. Otherwise return a fresh copy. */
+  run({
+    inputs = null, inputOff = this.lastInputOff, chip = undefined, extraWrites = null,
+    outputOff = this.lastOutputOff, outputDim = this.lastOutputDim, clearOutput = false, output = null,
+  } = {}) {
+    if (output !== null && (!(output instanceof Int32Array) || output.length !== outputDim || output.buffer === this.b.buffer)) {
+      throw new TypeError(`output must be an external Int32Array of length ${outputDim}`);
+    }
     if (chip !== undefined) this.useChip(chip);
     if (clearOutput && outputDim > 0) {
       const base = outputOff >> 2;
@@ -288,6 +298,11 @@ export class MicroBot {
     }
     this.b.ex.run_graph(this.descOff, this.ops.length);
     this.statsCounters.runs += 1;
+    if (output !== null) {
+      const base = outputOff >> 2;
+      for (let i = 0; i < outputDim; i++) output[i] = this.b.i32[base + i];
+      return output;
+    }
     return outputDim > 0 ? this.readI32(outputOff, outputDim) : null;
   }
 
@@ -295,7 +310,10 @@ export class MicroBot {
    * Run the mounted graph using named input tensors from `this.meta.inputs` (no raw byte offsets required).
    * Supports optional `entityCount` for OP_SET_POOL nodes.
    */
-  runNamed(namedInputs = {}, { entityCount = undefined, chip = undefined, clearOutput = undefined, outputOff = this.lastOutputOff, outputDim = this.lastOutputDim } = {}) {
+  runNamed(namedInputs = {}, {
+    entityCount = undefined, chip = undefined, clearOutput = undefined,
+    outputOff = this.lastOutputOff, outputDim = this.lastOutputDim, output = null,
+  } = {}) {
     const inputMap = this.meta.inputs ?? {};
     const extraWrites = [];
     let primaryData = null;
@@ -332,6 +350,7 @@ export class MicroBot {
       clearOutput: shouldClear,
       outputOff,
       outputDim,
+      output,
     });
   }
 
@@ -396,6 +415,38 @@ export class MicroBot {
     const bytes = fromBase64Url(token);
     if (bytes.length !== 128) throw new RangeError(`Mind token must decode to 128 bytes, got ${bytes.length}`);
     this.b.u8.set(bytes, FAST_OFF);
+  }
+
+  /** Save learned state only. Keep the existing token format for non-recurrent bots. */
+  saveMemory() {
+    if (!this.memoryBytes) return this.exportMind();
+    const ema = this.b.u8.subarray(MEM_OFF, MEM_OFF + this.memoryBytes);
+    const fast = this.b.u8.subarray(FAST_OFF, FAST_OFF + 128);
+    return `m1.${toBase64Url(ema)}.${fast.some(Boolean) ? toBase64Url(fast) : '-'}`;
+  }
+
+  /** Restore into the same model. Validate both banks before changing either. */
+  loadMemory(token) {
+    if (typeof token !== 'string') throw new TypeError('Expected a memory token');
+    if (!token.startsWith('m1.')) {
+      this.importMind(token);
+      this.resetMemory();
+      return;
+    }
+    const parts = token.split('.');
+    if (!this.memoryBytes || parts.length !== 3) throw new RangeError('Incompatible memory token');
+    const decode = (text, len) => {
+      if (text.length !== Math.ceil(len * 4 / 3)) throw new RangeError('Wrong memory size');
+      const bytes = fromBase64Url(text);
+      if (toBase64Url(bytes) !== text) throw new RangeError('Invalid memory encoding');
+      return bytes;
+    };
+    const ema = decode(parts[1], this.memoryBytes);
+    const fast = parts[2] === '-' ? null : decode(parts[2], 128);
+    this.resetMemory();
+    this.b.u8.set(ema, MEM_OFF);
+    if (fast) this.b.u8.set(fast, FAST_OFF);
+    else this.resetFast();
   }
 
   stats() {

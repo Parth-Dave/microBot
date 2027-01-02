@@ -288,7 +288,31 @@ console.log(policy.runNamed(frame)); // [-1, 0]
 
 Save the exact context vector used for that decision until feedback arrives. Supply one signed error per global output, for example a clipped target minus prediction. An episode score alone does not specify these errors. For `adaptFast` and `createFastPredictor`, increasing `lrShift` from 8 makes updates smaller. Increasing `decayQ8` from 250 toward 256 retains more of the old weights on each update.
 
-**Saving state.** `bot.exportMind()` and `bot.importMind(token)` transfer only the 128 bytes of fast weights. Use matching feature and output layouts. The standalone predictor also offers `exportBytes()` and `importBytes(bytes)`. These omit observation counts, so a freshly loaded predictor reports zero for a channel until its first observation. Save any required match history separately. Switching chips, resetting EMA and clearing fast weights are independent operations.
+### Saving and restoring model memory
+
+When a match can pause between decisions, use `bot.saveMemory()` and `bot.loadMemory(token)`. Both work across the JavaScript and Wasm backends. This example runs from the repository root.
+
+```js
+import assert from 'node:assert/strict';
+import { buildQuickModel, MicroBot, packModel } from 'microbot';
+
+const bytes = packModel(buildQuickModel({
+  inputDim: 3, hidden: [8], outputDim: 2, recurrent: true, seed: 7,
+}));
+const original = MicroBot.load(bytes);
+original.run({ inputs: Int8Array.of(114, 96, -72) });
+const token = original.saveMemory();
+const resumed = MicroBot.load(bytes);
+resumed.loadMemory(token);
+const inputs = Int8Array.of(56, -99, 36);
+assert.deepEqual(resumed.run({ inputs }), original.run({ inputs }));
+```
+
+- Save the token with the model version. Load it into the same model with the same chip and input layout. The token has no model identifier. Store game state, RNG state, recent actions, delayed observations and other game history separately.
+- Recurrent tokens include EMA bytes from slot zero through the last used channel. Zero fast weights take a single marker. A model with eight EMA channels at offset zero and no fast updates saves to 16 characters. Models without recurrence keep the existing fast-weight token format.
+- `bot.exportMind()` and `bot.importMind(token)` still transfer only the 128 bytes of fast weights, leaving EMA untouched. Passing a fast-only token to `loadMemory` clears EMA so an old match cannot leak into a new one.
+- Pipeline `saveMemory()` and `loadMemory(tokens)` use one token per model port. Keep port names unique and stable. Both `createAgent` and `createPipelineAgent` reset recurrent history and fast weights on `reset()`. For a raw bot call `resetMemory()` and `resetFast()` yourself.
+- The standalone predictor offers `exportBytes()` and `importBytes(bytes)`. These omit observation counts, so a freshly loaded predictor reports zero for a channel until its first observation.
 
 ### Run the keeper experiment
 
@@ -349,7 +373,7 @@ The commands write `artifacts/experiments/keeper.json` and `keeper-repeat.json`.
 | Limit information | `createPerceptionGate` | Allow visible fields, deny secrets, and pass increasing `timeMs` values for delayed snapshots. Use `audit` to inspect what reaches the bot. |
 | Coordinate distinct models and rules | `createPipelineAgent` | Use `createModelPort` for predictors, action models and per-candidate scores. Use `createScriptLayer` for deterministic rules such as vetoing a dangerous route. |
 
-In [the pipeline demo](../examples/pipeline-demo.mjs), a risk predictor runs before a route selector. The game simulates shortlisted routes and can override the choice. `agent.act(state, { timeMs, legalActions })` returns the action, predictions and a trace. `agent.configure({ dials: { searchK: 2 } })` changes lookahead. For recurrent models call `resetMemory()` on each underlying bot when resetting the agent.
+In [the pipeline demo](../examples/pipeline-demo.mjs), a risk predictor runs before a route selector. The game simulates shortlisted routes and can override the choice. `agent.act(state, { timeMs, legalActions })` returns the action, predictions and a trace. `agent.configure({ dials: { searchK: 2 } })` changes lookahead. Use `agent.reset()` at the start of a new match.
 
 ### Checks before shipping
 

@@ -125,8 +125,10 @@ export function createAgent({ model, opponentModel = null, adapter, dials = {} }
   function reset(seed = cfg.seed) {
     rng = mulberry32(seed);
     recent.length = 0;
-    model.resetFast();
-    if (opponentModel) opponentModel.resetFast();
+    for (const bot of [model, opponentModel]) {
+      bot?.resetFast();
+      bot?.resetMemory?.();
+    }
   }
 
   return {

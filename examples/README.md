@@ -14,6 +14,22 @@ npm run grade:models -- --repeat               # Bundled models, independent see
 
 The [runner](grade.mjs) writes a `.mbot`, a `.schema.json` and a shared `grades.json` under `artifacts/grades/` by default. Use a separate output directory to keep each experiment. The `--models` option skips training. The `--check` option fails on a missed final target. It still reports the two exploratory Apex drivers. Invalid models and disagreements between backends always stop the run.
 
+## CPU timings
+
+Run `npm run demo:cpu` from the repository root, or `node examples/cpu.mjs --json` for one machine-readable run. The [benchmark](cpu.mjs) replays six seeds starting at 700000. It records 3,000 CartPole steps, 95 tic-tac-toe turns (514 legal squares) and 3,600 solo driving steps. It checks both output modes against JavaScript on every recorded input before timing. These three models have no recurrent state.
+
+| Model | Raw / gzip | JavaScript | Scalar Wasm | SIMD Wasm | SIMD with output reuse |
+|---|---:|---:|---:|---:|---:|
+| CartPole | 491 / 374 B | 0.523 µs | 0.542 µs | 0.507 µs | 0.468 µs |
+| Tic-tac-toe | 498 / 381 B | 2.305 µs | 2.047 µs | 2.145 µs | 1.850 µs |
+| Apex tuned | 627 / 521 B | 1.392 µs | 1.266 µs | 1.277 µs | 1.225 µs |
+
+These are full decisions on a Core i5-12400F with Node 22.18.0. Each number is the median of [three separate Node processes](results/cpu.json). Each process warmed up for four batches and reported the median of nine batch averages, 4,096 calls apiece. The three timed paths rotate within each backend. Backend order is fixed. This measures steady-state throughput per call. It says little about one cold call or a slow frame on a phone.
+
+The `pass` column in the CLI starts with a packed Int8 vector. The `decision` and `reuse` columns include observing game state, packing into an existing buffer, every network pass and decoding the action. Both use the same states. The last column also reuses an Int32 output buffer. Timing excludes training, loading, physics, drawing and the other player.
+
+Scoring several squares per turn made output reuse useful in tic-tac-toe. The difference for driving was smaller and reversed in one run. In this example, looking up bends and computing bearings take time even when the network is tiny. Scalar Wasm was competitive with SIMD on these widths. Measure your own game before picking a backend.
+
 ## What the grades measure
 
 Each final policy must fit in **1,024 bytes gzip** and pass the game-specific checks below. These are example acceptance criteria. Set yours before training. The numbers come from [the saved run](results/grades.json) and [a repeat on fresh seeds](results/repeat.json).
@@ -72,7 +88,7 @@ The same command also compares [two untrained network sizes](../docs/architectur
 - [Training options](tasks/index.mjs) use deterministic evolution strategies with seed 42. Candidate selection uses seeds 50000–50007, extended through 50031 for tic-tac-toe. Results on these seeds inform training and model choice.
 - The primary grade starts at seed 700000. The first racing miss motivated a new observation and a correction pass. The repeat starts at 800000 and reuses the same files. It tests new starting conditions with a single training seed.
 - The runner reloads each binary, verifies the schema, resets per-run memory, and compares every output from the selected backend with JS and scalar Wasm. The saved runs used Wasm SIMD. Check `backends` when reproducing on other systems.
-- Times are medians of nine batch averages, 4,096 calls per batch after two warm-ups, using recorded inputs and states. A network pass starts at an Int8 vector. A decision starts at game state and includes feature computation, all passes and decoding. Absolute times vary with machine and load.
+- Times in the grade files are medians of nine batch averages, 4,096 calls per batch after two warm-ups, using recorded inputs and states. The [CPU demo](#cpu-timings) times the same kinds of work with a longer warm-up and an explicit comparison of all available backends.
 - Model sizes use gzip level 9. The matching schema and game adapter are separate. The [Wasm kernel](../wasm/kernel.c) processes 16-element blocks in SIMD and uses a scalar tail. The smallest networks have rows shorter than a vector. Loading the SIMD build alone does not establish a speedup.
 
 To add a game, start from [CartPole](tasks/cartpole.mjs) and register the task in [the task list](tasks/index.mjs). Implement `decide(state, infer)` for a single decision and `play(seed, infer, options)` for a full episode. With no `infer`, run your reference bot. When supplied, call `options.capture` with a stable snapshot just before each decision so the benchmark can replay the same work. Return finite named metrics, set `goals`, and define `pass(learned, reference)`. Keep the test split out of both training and model selection.

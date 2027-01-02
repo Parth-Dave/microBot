@@ -1,6 +1,6 @@
 {
   "name": "microbot",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Small neural network bots for games. Train on your simulator and run on the CPU with WebAssembly SIMD, scalar WebAssembly or JavaScript.",
   "type": "module",
   "license": "MIT",
@@ -66,6 +66,7 @@
     "build:wasm": "node wasm/build.mjs",
     "test": "node --test \"tests/*.test.js\"",
     "studio": "node studio/server.mjs",
+    "demo:cpu": "node examples/cpu.mjs",
     "demo:pipeline": "node examples/pipeline-demo.mjs",
     "demo:auto": "node examples/auto-demo.mjs",
     "demo:components": "node examples/components.mjs",

@@ -151,9 +151,14 @@ export function createModelPort({
     reset: () => {
       if (gate) gate.reset();
       if (typeof model.resetFast === 'function') model.resetFast();
+      model.resetMemory?.();
     },
-    exportMemory: () => (typeof model.exportMind === 'function' ? model.exportMind() : null),
-    importMemory: (tok) => (typeof model.importMind === 'function' && tok ? model.importMind(tok) : undefined),
+    exportMemory: () => model.saveMemory?.() ?? model.exportMind?.() ?? null,
+    importMemory: (tok) => {
+      if (!tok) return;
+      if (model.loadMemory) return model.loadMemory(tok);
+      return model.importMind?.(tok);
+    },
     stats: () => ({
       name,
       role,

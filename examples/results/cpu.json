@@ -1,0 +1,219 @@
+{
+  "cpu": "12th Gen Intel(R) Core(TM) i5-12400F",
+  "node": "v22.18.0",
+  "firstSeed": 700000,
+  "episodes": 6,
+  "warmups": 4,
+  "batches": 9,
+  "iterations": 4096,
+  "processes": 3,
+  "rows": [
+    {
+      "game": "cartpole",
+      "backend": "js",
+      "rawBytes": 491,
+      "gzipBytes": 374,
+      "states": 3000,
+      "passes": 3000,
+      "passUs": [
+        0.163,
+        0.184,
+        0.159
+      ],
+      "decisionUs": [
+        0.523,
+        0.567,
+        0.521
+      ],
+      "reusedDecisionUs": [
+        0.499,
+        0.518,
+        0.461
+      ]
+    },
+    {
+      "game": "cartpole",
+      "backend": "wasm-scalar",
+      "rawBytes": 491,
+      "gzipBytes": 374,
+      "states": 3000,
+      "passes": 3000,
+      "passUs": [
+        0.112,
+        0.138,
+        0.113
+      ],
+      "decisionUs": [
+        0.484,
+        0.553,
+        0.542
+      ],
+      "reusedDecisionUs": [
+        0.451,
+        0.483,
+        0.487
+      ]
+    },
+    {
+      "game": "cartpole",
+      "backend": "wasm-simd",
+      "rawBytes": 491,
+      "gzipBytes": 374,
+      "states": 3000,
+      "passes": 3000,
+      "passUs": [
+        0.102,
+        0.111,
+        0.112
+      ],
+      "decisionUs": [
+        0.496,
+        0.507,
+        0.554
+      ],
+      "reusedDecisionUs": [
+        0.445,
+        0.468,
+        0.476
+      ]
+    },
+    {
+      "game": "tictactoe",
+      "backend": "js",
+      "rawBytes": 498,
+      "gzipBytes": 381,
+      "states": 95,
+      "passes": 514,
+      "passUs": [
+        0.157,
+        0.159,
+        0.162
+      ],
+      "decisionUs": [
+        2.219,
+        2.733,
+        2.305
+      ],
+      "reusedDecisionUs": [
+        2.033,
+        2.766,
+        2.071
+      ]
+    },
+    {
+      "game": "tictactoe",
+      "backend": "wasm-scalar",
+      "rawBytes": 498,
+      "gzipBytes": 381,
+      "states": 95,
+      "passes": 514,
+      "passUs": [
+        0.115,
+        0.103,
+        0.121
+      ],
+      "decisionUs": [
+        2.282,
+        2.027,
+        2.047
+      ],
+      "reusedDecisionUs": [
+        1.867,
+        1.824,
+        1.716
+      ]
+    },
+    {
+      "game": "tictactoe",
+      "backend": "wasm-simd",
+      "rawBytes": 498,
+      "gzipBytes": 381,
+      "states": 95,
+      "passes": 514,
+      "passUs": [
+        0.108,
+        0.118,
+        0.11
+      ],
+      "decisionUs": [
+        2.047,
+        2.145,
+        2.154
+      ],
+      "reusedDecisionUs": [
+        1.79,
+        1.947,
+        1.85
+      ]
+    },
+    {
+      "game": "apex-tuned",
+      "backend": "js",
+      "rawBytes": 627,
+      "gzipBytes": 521,
+      "states": 3600,
+      "passes": 3600,
+      "passUs": [
+        0.263,
+        0.254,
+        0.268
+      ],
+      "decisionUs": [
+        1.32,
+        1.396,
+        1.392
+      ],
+      "reusedDecisionUs": [
+        1.278,
+        1.299,
+        1.384
+      ]
+    },
+    {
+      "game": "apex-tuned",
+      "backend": "wasm-scalar",
+      "rawBytes": 627,
+      "gzipBytes": 521,
+      "states": 3600,
+      "passes": 3600,
+      "passUs": [
+        0.166,
+        0.158,
+        0.162
+      ],
+      "decisionUs": [
+        1.274,
+        1.266,
+        1.239
+      ],
+      "reusedDecisionUs": [
+        1.202,
+        1.174,
+        1.208
+      ]
+    },
+    {
+      "game": "apex-tuned",
+      "backend": "wasm-simd",
+      "rawBytes": 627,
+      "gzipBytes": 521,
+      "states": 3600,
+      "passes": 3600,
+      "passUs": [
+        0.167,
+        0.15,
+        0.152
+      ],
+      "decisionUs": [
+        1.673,
+        1.272,
+        1.277
+      ],
+      "reusedDecisionUs": [
+        1.746,
+        1.155,
+        1.225
+      ]
+    }
+  ]
+}

@@ -6,17 +6,27 @@ Give a bot one job in one environment. Show it what a player can see, define the
 
 Run the trained model in a browser or Node.js. WebAssembly SIMD handles vector work on the CPU, with scalar WebAssembly and JavaScript fallbacks. No GPU, inference server or runtime dependencies.
 
+**Try three trained bots on your CPU.** With Node.js 20+ you can run this straight from a clone. The models and both Wasm builds are included.
+
+```sh
+git clone https://github.com/Parth-Dave/microBot.git
+cd microBot
+npm run demo:cpu
+```
+
+The [demo](examples/cpu.mjs) checks every replayed score against JavaScript, then measures one network pass and a complete decision on each available backend. Run `npm run grade:models` to see how well the bots play.
+
 [Game experiments](#what-changes-in-play) · [Run a bot](#1-run-a-bot-in-your-game-loop) · [Train one](#2-train-from-your-own-simulator) · [Choose a network](#3-choose-a-network-for-your-game) · [FiLM chips](#4-give-one-bot-several-play-styles) · [Memory and fast weights](#5-decide-what-changes-during-a-match)
 
 ## How small? How fast?
 
 | Bot | What it learned | Model, gzip | One network pass | One decision |
 |---|---|---:|---:|---:|
-| [CartPole](examples/tasks/cartpole.mjs) | Balanced for all 500 steps in 100/100 starts | 374 B | 0.12 µs | 0.56 µs |
-| [Tic-tac-toe](examples/tasks/tictactoe.mjs) | Drew 234/256 games against minimax | 381 B | 0.15 µs | 2.41 µs |
-| [Apex Racer](examples/tasks/apex.mjs) | Reached 99.3% of scripted pace with zero wall hits in 40 time trials | 521 B | 0.16 µs | 1.29 µs |
+| [CartPole](examples/tasks/cartpole.mjs) | Balanced for all 500 steps in 100/100 starts | 374 B | 0.111 µs | 0.507 µs |
+| [Tic-tac-toe](examples/tasks/tictactoe.mjs) | Drew 234/256 games against minimax | 381 B | 0.110 µs | 2.145 µs |
+| [Apex Racer](examples/tasks/apex.mjs) | Reached 99.3% of scripted pace with zero wall hits in 40 solo trials | 521 B | 0.152 µs | 1.277 µs |
 
-Measured on a Core i5-12400F, Node 22.18.0, using the SIMD build. A decision includes building observations, packing inputs, all network calls and choosing the action. Tic-tac-toe scores **each legal square**, so a turn costs several passes. Timing excludes physics, loading and rendering. One microsecond is a target. Measure on your own hardware.
+These are the medians of [three warm CPU runs](examples/results/cpu.json) on a Core i5-12400F, Node 22.18.0, using the SIMD build and default output copies. A decision includes building observations, packing inputs, all network calls and choosing the action. Tic-tac-toe scores **each legal square**, so a turn costs several passes. Timing excludes training, loading, physics and rendering. [Compare JavaScript, scalar Wasm and SIMD](examples/README.md#cpu-timings).
 
 Sizes are the trained `.mbot` files alone. The shared SIMD kernel adds 5,401 B gzip, or 3,321 B for scalar Wasm. Budget separately for JavaScript, input definitions and game code. Each loaded bot uses a 256 KiB arena plus runtime overhead.
 
@@ -50,7 +60,7 @@ npm run experiments -- --repeat          # Repeat them on fresh game seeds
 npm run studio                          # Explore the results at http://127.0.0.1:4340
 ```
 
-To use Microbot in a separate project, run `npm pack` here and install the resulting tarball with `npm install /path/to/microbot-0.1.0.tgz`. Use the root import for training in Node. Browser games can import just `microbot/runtime`, `microbot/schema` and `microbot/loader` through a bundler, or serve the ES modules directly.
+To use Microbot in a separate project, run `npm pack` here and install the resulting tarball with `npm install /path/to/microbot-0.2.0.tgz`. Use the root import for training in Node. Browser games can import just `microbot/runtime`, `microbot/schema` and `microbot/loader` through a bundler, or serve the ES modules directly.
 
 ## 1. Run a bot in your game loop
 
@@ -70,16 +80,19 @@ const bot = await loadMicroBotAsync(model, {
 const schema = defineStateSchema(fields);
 schema.verify(bot.meta);
 const inputs = new Int8Array(schema.dim);
+const output = new Int32Array(bot.meta.outputDim);
 
 function decide(state) {
-  const [left, right] = bot.run({ inputs: schema.pack(state, inputs) });
+  const [left, right] = bot.run({ inputs: schema.pack(state, inputs), output });
   return right > left ? 'right' : 'left';
 }
 
 console.log(bot.backend, decide({ x: 0, v: 0, angle: 0.04, omega: 0.1 }));
 ```
 
-For browser loading, shared compilation and resets between matches, see [the runtime guide](docs/architecture.md#browser-loading).
+Passing `output` to `run` or `runNamed` reuses the same array. Read its values before the next call. Omit it to keep a separate copy for each step. On the tic-tac-toe benchmark, reuse took **1.850 µs per turn** on the SIMD backend. [See the tradeoffs](examples/README.md#cpu-timings).
+
+For browser loading and shared compilation, see [the runtime guide](docs/architecture.md#browser-loading).
 
 ## 2. Train from your own simulator
 
@@ -153,6 +166,8 @@ console.log('Base', driver.run({ inputs }));
 For more control, `dualFilm: true` lets a chip affect both the first and last hidden layers. Use `composeChips` to blend trained styles at runtime. [Train, switch and mix chips](docs/architecture.md#film-personality-chips).
 
 ## 5. Decide what changes during a match
+
+**Resuming a match?** Save `bot.saveMemory()` and restore it on the same model with `bot.loadMemory(token)`. This transfers recurrent history and fast weights. Keep game state, random seeds and the selected style in your game save. Both agent wrappers now clear recurrent history as well as fast weights on `reset()`. [How model memory works](docs/architecture.md#saving-and-restoring-model-memory).
 
 | Game question | Component | When it changes |
 |---|---|---|
